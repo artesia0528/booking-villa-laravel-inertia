@@ -15,8 +15,9 @@ test('sends verification notification', function () {
     $user = User::factory()->unverified()->create();
 
     $this->actingAs($user)
+        ->from(route('verification.notice', ['locale' => 'id']))
         ->post(route('verification.send'))
-        ->assertRedirect(route('home'));
+        ->assertRedirect(route('verification.notice', ['locale' => 'id']));
 
     Notification::assertSentTo($user, VerifyEmail::class);
 });

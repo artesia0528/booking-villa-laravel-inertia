@@ -9,10 +9,17 @@ import { defineConfig, lazyPlugins } from 'vite-plus';
 export default defineConfig({
     plugins: lazyPlugins(() => [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.ts'],
+            input: [
+                'resources/css/app.css',
+                'resources/js/app.ts',
+                'resources/css/filament/admin/theme.css',
+            ],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
+                bunny('Cormorant Garamond', {
+                    weights: [500, 600],
+                }),
+                bunny('Plus Jakarta Sans', {
                     weights: [400, 500, 600],
                 }),
             ],

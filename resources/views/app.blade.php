@@ -4,6 +4,22 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
+        @php
+            $currentLocale = app()->getLocale();
+            $segments = request()->segments();
+
+            if (isset($segments[0]) && array_key_exists($segments[0], config('locales'))) {
+                array_shift($segments);
+            }
+
+            $localizedUrl = fn (string $locale) => url('/'.$locale.(count($segments) > 0 ? '/'.implode('/', $segments) : ''));
+        @endphp
+
+        @foreach (array_keys(config('locales')) as $supportedLocale)
+            <link rel="alternate" hreflang="{{ $supportedLocale }}" href="{{ $localizedUrl($supportedLocale) }}">
+        @endforeach
+        <link rel="alternate" hreflang="x-default" href="{{ $localizedUrl(config('app.locale')) }}">
+
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
         <script>
             (function() {
@@ -22,11 +38,11 @@
         {{-- Inline style to set the HTML background color based on our theme in app.css --}}
         <style>
             html {
-                background-color: oklch(1 0 0);
+                background-color: #faf6ef;
             }
 
             html.dark {
-                background-color: oklch(0.145 0 0);
+                background-color: #2b2622;
             }
         </style>
 
@@ -38,7 +54,7 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
         <x-inertia::head>
-            <title>{{ config('app.name', 'Laravel') }}</title>
+            <title>{{ config('app.name') }}</title>
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">

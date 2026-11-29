@@ -1,0 +1,127 @@
+{
+    "common": {
+        "save": "Simpan",
+        "cancel": "Batal",
+        "password": "Kata sandi",
+        "email_placeholder": "email@example.com",
+        "confirm_password": "Konfirmasi kata sandi",
+        "log_out": "Keluar",
+        "settings": "Pengaturan",
+        "dashboard": "Dasbor",
+        "navigation_menu": "Menu navigasi",
+        "platform": "Platform",
+        "repository": "Repositori",
+        "documentation": "Dokumentasi",
+        "light": "Terang",
+        "dark": "Gelap",
+        "system": "Sistem",
+        "language_switcher": "Pilih bahasa",
+        "error": "Terjadi kesalahan.",
+        "close": "Tutup",
+        "more": "Lainnya",
+        "toggle_sidebar": "Alihkan bilah sisi",
+        "sidebar": "Bilah sisi",
+        "sidebar_description": "Menampilkan bilah sisi seluler."
+    },
+    "auth": {
+        "login": {
+            "title": "Masuk ke akun Anda",
+            "description": "Masukkan email dan kata sandi untuk masuk",
+            "heading": "Masuk",
+            "email": "Alamat email",
+            "forgot_password": "Lupa kata sandi?",
+            "remember": "Ingat saya",
+            "submit": "Masuk",
+            "no_account": "Belum punya akun?",
+            "sign_up": "Daftar"
+        },
+        "forgot": {
+            "title": "Lupa kata sandi",
+            "description": "Masukkan email untuk menerima tautan pengaturan ulang kata sandi",
+            "heading": "Lupa kata sandi",
+            "submit": "Kirim tautan pengaturan ulang",
+            "or_return": "Atau, kembali ke",
+            "log_in": "masuk"
+        },
+        "register": {
+            "title": "Buat akun",
+            "description": "Masukkan data Anda di bawah untuk membuat akun",
+            "heading": "Daftar",
+            "name": "Nama",
+            "full_name": "Nama lengkap",
+            "submit": "Buat akun",
+            "has_account": "Sudah punya akun?",
+            "log_in": "Masuk"
+        },
+        "reset": {
+            "title": "Atur ulang kata sandi",
+            "description": "Masukkan kata sandi baru Anda di bawah ini",
+            "heading": "Atur ulang kata sandi",
+            "email": "Email",
+            "submit": "Atur ulang kata sandi"
+        },
+        "verify": {
+            "title": "Verifikasi email",
+            "description": "Silakan verifikasi alamat email Anda dengan mengklik tautan yang baru kami kirimkan.",
+            "heading": "Verifikasi email",
+            "status": "Tautan verifikasi baru telah dikirim ke alamat email yang Anda berikan saat pendaftaran.",
+            "resend": "Kirim ulang email verifikasi"
+        },
+        "confirm": {
+            "title": "Konfirmasi kata sandi",
+            "description": "Ini adalah area aman aplikasi. Silakan konfirmasi kata sandi Anda sebelum melanjutkan.",
+            "heading": "Konfirmasi kata sandi",
+            "submit": "Konfirmasi kata sandi"
+        },
+        "unverified": "Alamat email Anda belum terverifikasi.",
+        "resend_verification": "Klik di sini untuk mengirim ulang email verifikasi.",
+        "verification_sent": "Tautan verifikasi baru telah dikirim ke alamat email Anda."
+    },
+    "settings": {
+        "title": "Pengaturan",
+        "description": "Kelola profil dan pengaturan akun Anda",
+        "profile": {
+            "title": "Pengaturan profil",
+            "heading": "Profil",
+            "description": "Perbarui nama dan alamat email Anda",
+            "name": "Nama",
+            "full_name": "Nama lengkap",
+            "email": "Alamat email",
+            "save": "Simpan",
+            "unverified": "Alamat email Anda belum terverifikasi.",
+            "resend": "Klik di sini untuk mengirim ulang email verifikasi.",
+            "verification_sent": "Tautan verifikasi baru telah dikirim ke alamat email Anda."
+        },
+        "security": {
+            "title": "Pengaturan keamanan",
+            "heading": "Perbarui kata sandi",
+            "description": "Pastikan akun Anda menggunakan kata sandi yang panjang dan acak agar tetap aman",
+            "current_password": "Kata sandi saat ini",
+            "new_password": "Kata sandi baru"
+        },
+        "appearance": {
+            "title": "Pengaturan tampilan",
+            "heading": "Pengaturan tampilan",
+            "description": "Perbarui pengaturan tampilan untuk akun Anda"
+        },
+        "delete": {
+            "heading": "Hapus akun",
+            "description": "Hapus akun Anda dan semua data terkait",
+            "warning": "Perhatian",
+            "caution": "Lanjutkan dengan hati-hati, tindakan ini tidak dapat dibatalkan.",
+            "button": "Hapus akun",
+            "title": "Apakah Anda yakin ingin menghapus akun Anda?",
+            "body": "Setelah akun Anda dihapus, semua data dan sumber daya terkait akan dihapus permanen. Silakan masukkan kata sandi Anda untuk mengonfirmasi penghapusan permanen.",
+            "cancel": "Batal"
+        }
+    },
+    "welcome": {
+        "title": "Selamat datang",
+        "dashboard": "Dasbor",
+        "login": "Masuk",
+        "register": "Daftar",
+        "heading": "Temukan villa untuk liburan Anda",
+        "subtitle": "Pilih tanggal, pilih villa, dan pesan dengan tenang.",
+        "description": "Kami menyiapkan pengalaman menginap yang sederhana, transparan, dan nyaman untuk Anda dan orang tersayang."
+    }
+}

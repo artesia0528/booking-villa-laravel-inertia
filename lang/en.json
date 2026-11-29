@@ -1,0 +1,14 @@
+{
+    "password-updated": "Password updated.",
+    "profile-information-updated": "Profile information updated.",
+    "recovery-codes-generated": "Recovery codes generated.",
+    "two-factor-authentication-confirmed": "Two factor authentication confirmed.",
+    "two-factor-authentication-disabled": "Two factor authentication disabled.",
+    "two-factor-authentication-enabled": "Two factor authentication enabled.",
+    "verification-link-sent": "A new verification link has been sent to your email address.",
+    "Profile updated.": "Profile updated.",
+    "Password updated.": "Password updated.",
+    "The provided password was incorrect.": "The provided password was incorrect.",
+    "The provided two factor recovery code was invalid.": "The provided two factor recovery code was invalid.",
+    "The provided two factor authentication code was invalid.": "The provided two factor authentication code was invalid."
+}
