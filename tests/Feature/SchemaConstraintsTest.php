@@ -18,15 +18,25 @@ test('required indexes exist on financial and availability tables', function () 
             'bookings_unit_id_check_in_check_out_index',
             'bookings_status_expires_at_index',
             'bookings_source_status_index',
+            'bookings_status_check_in_index',
+            'bookings_status_check_out_index',
+            'bookings_status_paid_at_index',
         )
         ->and(array_column(Schema::getIndexes('payments'), 'name'))
-        ->toContain('payments_paid_at_index')
+        ->toContain('payments_paid_at_index', 'payments_status_type_paid_at_index')
         ->and(array_column(Schema::getIndexes('booking_nights'), 'name'))
-        ->toContain('booking_nights_unit_id_night_slot_unique')
+        ->toContain('booking_nights_unit_id_night_slot_unique', 'booking_nights_night_index')
         ->and(array_column(Schema::getIndexes('blocked_dates'), 'name'))
         ->toContain('blocked_dates_unit_id_start_date_end_date_index')
         ->and(array_column(Schema::getIndexes('rate_rules'), 'name'))
         ->toContain('rate_rules_unit_id_start_date_end_date_index');
+});
+
+test('cms content tables carry the new editorial columns', function () {
+    expect(Schema::hasColumns('testimonials', ['unit_id', 'guest_name', 'guest_origin', 'stayed_at', 'is_featured']))->toBeTrue()
+        ->and(Schema::hasColumns('faqs', ['unit_id', 'category']))->toBeTrue()
+        ->and(Schema::hasColumns('gallery_items', ['unit_id']))->toBeTrue()
+        ->and(Schema::hasColumn('testimonials', 'name'))->toBeFalse();
 });
 
 test('unique constraints protect identity and double booking keys', function () {

@@ -144,7 +144,7 @@ class VillaSeeder extends Seeder
     }
 
     /**
-     * @param  list<Unit>  $units
+     * Seed weekend and peak-season rate rules for a unit.
      */
     private function seedRateRules(Unit $unit): void
     {

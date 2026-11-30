@@ -3,7 +3,7 @@
         "save": "Simpan",
         "cancel": "Batal",
         "password": "Kata sandi",
-        "email_placeholder": "email@example.com",
+        "email_placeholder": "email\\@example.com",
         "confirm_password": "Konfirmasi kata sandi",
         "log_out": "Keluar",
         "settings": "Pengaturan",
@@ -123,5 +123,22 @@
         "heading": "Temukan villa untuk liburan Anda",
         "subtitle": "Pilih tanggal, pilih villa, dan pesan dengan tenang.",
         "description": "Kami menyiapkan pengalaman menginap yang sederhana, transparan, dan nyaman untuk Anda dan orang tersayang."
+    },
+    "dashboard": {
+        "eyebrow": "Pantai Sari Retreat",
+        "hero_title": "Menginap lebih dekat dengan laut",
+        "hero_subtitle": "Villa tropis dengan ruang untuk berhenti sejenak.",
+        "explore": "Lihat villa",
+        "villas_title": "Pilihan kami",
+        "villas_subtitle": "Tiga tempat dengan karakter berbeda.",
+        "from_price": "Mulai dari",
+        "per_night": "/ malam",
+        "guests": "tamu",
+        "bedrooms": "kamar",
+        "stories_title": "Cerita tamu",
+        "stories_subtitle": "Kata mereka setelah menginap.",
+        "empty_villas": "Belum ada villa yang tersedia.",
+        "empty_testimonials": "Belum ada cerita tamu.",
+        "footer_note": "Ruang untuk berhenti sejenak, dekat dengan laut."
     }
 }

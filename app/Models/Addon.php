@@ -12,6 +12,11 @@ use Illuminate\Database\Eloquent\Model;
 use Spatie\Translatable\Attributes\Translatable;
 use Spatie\Translatable\HasTranslations;
 
+/**
+ * @property AddonPricingBasis $pricing_basis
+ * @property int $price
+ * @property bool $is_active
+ */
 #[Fillable(['name', 'description', 'price', 'pricing_basis', 'is_active'])]
 #[Translatable('name', 'description')]
 class Addon extends Model

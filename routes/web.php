@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\VillaBookingController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -18,8 +20,13 @@ Route::get('/', function (Request $request) {
 Route::prefix('{locale}')->group(function () {
     Route::inertia('/', 'Welcome')->name('home');
 
+    Route::middleware('throttle:villa-availability')->group(function () {
+        Route::post('villas/{unit:slug}/quote', [VillaBookingController::class, 'quote'])->name('villas.quote');
+        Route::get('villas/{unit:slug}/availability', [VillaBookingController::class, 'availability'])->name('villas.availability');
+    });
+
     Route::middleware(['auth', 'verified'])->group(function () {
-        Route::inertia('dashboard', 'Dashboard')->name('dashboard');
+        Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
     });
 
     require __DIR__.'/settings.php';

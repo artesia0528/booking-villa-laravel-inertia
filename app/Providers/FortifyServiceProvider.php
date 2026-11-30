@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
+use App\Enums\UserRole;
+use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -11,8 +13,10 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
+use Laravel\Fortify\Contracts\LoginResponse;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -21,7 +25,36 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->instance(LoginResponse::class, new class implements LoginResponse
+        {
+            /**
+             * Create an HTTP response that represents the object.
+             *
+             * @param  Request  $request
+             */
+            public function toResponse($request): SymfonyResponse
+            {
+                $user = $request->user();
+
+                if ($user instanceof User && $user->role === UserRole::Admin) {
+                    if ($request->header('X-Inertia')) {
+                        return Inertia::location(route('filament.admin.pages.dashboard'));
+                    }
+
+                    return redirect()->route('filament.admin.pages.dashboard');
+                }
+
+                if ($user instanceof User && $user->role === UserRole::Staff) {
+                    if ($request->header('X-Inertia')) {
+                        return Inertia::location(route('filament.admin.resources.bookings.index'));
+                    }
+
+                    return redirect()->route('filament.admin.resources.bookings.index');
+                }
+
+                return redirect()->intended(route('dashboard', ['locale' => app()->getLocale()]));
+            }
+        });
     }
 
     /**

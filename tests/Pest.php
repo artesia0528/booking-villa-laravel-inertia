@@ -1,6 +1,12 @@
 <?php
 
+use App\Enums\BookingSource;
+use App\Enums\BookingStatus;
+use App\Models\Unit;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+use PHPUnit\Framework\Assert;
 use Tests\TestCase;
 
 /*
@@ -17,6 +23,10 @@ use Tests\TestCase;
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
     ->in('Feature');
+
+pest()->extend(TestCase::class)
+    ->group('concurrency')
+    ->in('Concurrency');
 
 /*
 |--------------------------------------------------------------------------
@@ -44,7 +54,55 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function bookingData(Unit $unit, array $overrides = []): array
 {
-    // ..
+    $checkIn = today(config('booking.timezone'))->addDays(3);
+
+    return array_merge([
+        'unit' => $unit,
+        'guest_name' => 'Guest Booking',
+        'guest_email' => 'guest@example.com',
+        'guest_phone' => '081234567890',
+        'locale' => 'id',
+        'check_in' => $checkIn->toDateString(),
+        'check_out' => $checkIn->addDays(2)->toDateString(),
+        'guests' => 2,
+        'quantity' => 1,
+        'source' => BookingSource::Web,
+        'status' => BookingStatus::Pending,
+    ], $overrides);
+}
+
+function concurrencyDatabaseAvailable(): bool
+{
+    try {
+        DB::connection('pgsql')->getPdo();
+
+        return true;
+    } catch (Throwable) {
+        return false;
+    }
+}
+
+function refreshConcurrencyDatabase(): void
+{
+    Artisan::call('migrate:fresh', [
+        '--database' => 'pgsql',
+        '--force' => true,
+    ]);
+}
+
+function requireConcurrencyDatabase(): void
+{
+    if (concurrencyDatabaseAvailable()) {
+        refreshConcurrencyDatabase();
+
+        return;
+    }
+
+    if (getenv('REQUIRE_CONCURRENCY_TESTS') === '1') {
+        throw new RuntimeException('PostgreSQL concurrency database is unavailable.');
+    }
+
+    Assert::markTestSkipped('PostgreSQL concurrency database is unavailable.');
 }

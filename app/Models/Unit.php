@@ -82,54 +82,82 @@ class Unit extends Model implements HasMedia
         ];
     }
 
+    /** @return BelongsTo<Property, $this> */
     public function property(): BelongsTo
     {
         return $this->belongsTo(Property::class);
     }
 
+    /** @return BelongsTo<Unit, $this> */
     public function parent(): BelongsTo
     {
         return $this->belongsTo(self::class, 'parent_id');
     }
 
+    /** @return HasMany<Unit, $this> */
     public function children(): HasMany
     {
         return $this->hasMany(self::class, 'parent_id');
     }
 
+    /** @return HasMany<UnitRoom, $this> */
     public function unitRooms(): HasMany
     {
         return $this->hasMany(UnitRoom::class);
     }
 
+    /** @return HasMany<RateRule, $this> */
     public function rateRules(): HasMany
     {
         return $this->hasMany(RateRule::class);
     }
 
+    /** @return HasMany<Booking, $this> */
     public function bookings(): HasMany
     {
         return $this->hasMany(Booking::class);
     }
 
+    /** @return HasMany<BlockedDate, $this> */
     public function blockedDates(): HasMany
     {
         return $this->hasMany(BlockedDate::class);
     }
 
+    /** @return HasMany<UnitCalendar, $this> */
     public function unitCalendars(): HasMany
     {
         return $this->hasMany(UnitCalendar::class);
     }
 
+    /** @return HasMany<BookingNight, $this> */
     public function bookingNights(): HasMany
     {
         return $this->hasMany(BookingNight::class);
     }
 
+    /** @return BelongsToMany<Amenity, $this> */
     public function amenities(): BelongsToMany
     {
         return $this->belongsToMany(Amenity::class, 'amenity_unit');
+    }
+
+    /** @return HasMany<Testimonial, $this> */
+    public function testimonials(): HasMany
+    {
+        return $this->hasMany(Testimonial::class);
+    }
+
+    /** @return HasMany<Faq, $this> */
+    public function faqs(): HasMany
+    {
+        return $this->hasMany(Faq::class);
+    }
+
+    /** @return HasMany<GalleryItem, $this> */
+    public function galleryItems(): HasMany
+    {
+        return $this->hasMany(GalleryItem::class);
     }
 
     public function registerMediaCollections(): void

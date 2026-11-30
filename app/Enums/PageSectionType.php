@@ -13,4 +13,7 @@ enum PageSectionType: string
     case Gallery = 'gallery';
     case Faq = 'faq';
     case Cta = 'cta';
+    case Testimonials = 'testimonials';
+    case FeaturedVillas = 'featured_villas';
+    case FaqList = 'faq_list';
 }

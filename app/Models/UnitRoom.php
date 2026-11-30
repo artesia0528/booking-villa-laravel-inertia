@@ -34,6 +34,7 @@ class UnitRoom extends Model implements HasMedia
         ];
     }
 
+    /** @return BelongsTo<Unit, $this> */
     public function unit(): BelongsTo
     {
         return $this->belongsTo(Unit::class);

@@ -20,6 +20,8 @@ class FaqFactory extends Factory
     public function definition(): array
     {
         return [
+            'unit_id' => null,
+            'category' => null,
             'question' => ['id' => 'Jam berapa check-in?', 'en' => 'What time is check-in?'],
             'answer' => ['id' => 'Check-in mulai pukul 14.00.', 'en' => 'Check-in starts at 2 PM.'],
             'sort_order' => 0,

@@ -29,11 +29,13 @@ class BlockedDate extends Model
         ];
     }
 
+    /** @return BelongsTo<Unit, $this> */
     public function unit(): BelongsTo
     {
         return $this->belongsTo(Unit::class);
     }
 
+    /** @param Builder<static> $query */
     public function scopeCoveringNight(Builder $query, CarbonInterface $night): void
     {
         $date = $night->toDateString();

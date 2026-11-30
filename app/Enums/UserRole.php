@@ -8,4 +8,5 @@ enum UserRole: string
 {
     case Admin = 'admin';
     case Guest = 'guest';
+    case Staff = 'staff';
 }

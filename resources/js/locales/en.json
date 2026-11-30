@@ -3,7 +3,7 @@
         "save": "Save",
         "cancel": "Cancel",
         "password": "Password",
-        "email_placeholder": "email@example.com",
+        "email_placeholder": "email\\@example.com",
         "confirm_password": "Confirm password",
         "log_out": "Log out",
         "settings": "Settings",
@@ -123,5 +123,22 @@
         "heading": "Find a villa for your next escape",
         "subtitle": "Pick your dates, choose a villa, and book with confidence.",
         "description": "We make stays simple, transparent, and comfortable for you and the people you love."
+    },
+    "dashboard": {
+        "eyebrow": "Pantai Sari Retreat",
+        "hero_title": "Stay closer to the sea",
+        "hero_subtitle": "A tropical villa with room to pause.",
+        "explore": "Explore villas",
+        "villas_title": "Our picks",
+        "villas_subtitle": "Three places with distinct characters.",
+        "from_price": "From",
+        "per_night": "/ night",
+        "guests": "guests",
+        "bedrooms": "bedrooms",
+        "stories_title": "Guest stories",
+        "stories_subtitle": "What they said after staying.",
+        "empty_villas": "No villas are available yet.",
+        "empty_testimonials": "No guest stories yet.",
+        "footer_note": "Room to pause, close to the sea."
     }
 }

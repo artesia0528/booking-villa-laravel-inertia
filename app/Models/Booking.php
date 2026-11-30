@@ -6,14 +6,27 @@ namespace App\Models;
 
 use App\Enums\BookingSource;
 use App\Enums\BookingStatus;
+use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
 use Database\Factories\BookingFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property BookingSource $source
+ * @property BookingStatus $status
+ * @property Carbon $check_in
+ * @property Carbon $check_out
+ * @property Carbon|null $expires_at
+ * @property Carbon|null $paid_at
+ * @property Carbon|null $cancelled_at
+ */
 #[Fillable([
     'code',
     'unit_id',
@@ -72,28 +85,82 @@ class Booking extends Model
         ];
     }
 
+    /** @return Attribute<?CarbonImmutable, mixed> */
+    protected function paidAt(): Attribute
+    {
+        return Attribute::make(
+            get: fn (mixed $value): mixed => $value === null ? null : CarbonImmutable::parse($value)->utc()->startOfSecond(),
+            set: fn (mixed $value): mixed => $value === null ? null : CarbonImmutable::parse($value)->utc()->startOfSecond(),
+        )->withoutObjectCaching();
+    }
+
+    /** @return BelongsTo<Unit, $this> */
     public function unit(): BelongsTo
     {
         return $this->belongsTo(Unit::class);
     }
 
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /** @return HasMany<BookingAddon, $this> */
     public function bookingAddons(): HasMany
     {
         return $this->hasMany(BookingAddon::class);
     }
 
+    /** @return HasMany<Payment, $this> */
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
     }
 
+    /** @return HasMany<BookingNight, $this> */
     public function bookingNights(): HasMany
     {
         return $this->hasMany(BookingNight::class);
+    }
+
+    public function markAsExpired(): void
+    {
+        $this->forceFill(['status' => BookingStatus::Expired])->save();
+    }
+
+    public function markAsPaid(CarbonInterface $paidAt): void
+    {
+        if ($this->status === BookingStatus::Paid && $this->paid_at !== null) {
+            return;
+        }
+
+        $this->forceFill([
+            'status' => BookingStatus::Paid,
+            'paid_at' => $paidAt,
+            'expires_at' => null,
+        ])->save();
+    }
+
+    public function cancel(): void
+    {
+        $this->forceFill([
+            'status' => BookingStatus::Cancelled,
+            'cancelled_at' => now(),
+        ])->save();
+    }
+
+    public function isCancellable(): bool
+    {
+        return in_array($this->status, [
+            BookingStatus::Pending,
+            BookingStatus::Confirmed,
+            BookingStatus::Paid,
+        ], true);
+    }
+
+    public function isExpired(): bool
+    {
+        return $this->status === BookingStatus::Expired;
     }
 }

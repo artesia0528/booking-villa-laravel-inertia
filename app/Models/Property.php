@@ -50,6 +50,7 @@ class Property extends Model implements HasMedia
         ];
     }
 
+    /** @return HasMany<Unit, $this> */
     public function units(): HasMany
     {
         return $this->hasMany(Unit::class);

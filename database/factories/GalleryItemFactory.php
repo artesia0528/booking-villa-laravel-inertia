@@ -20,6 +20,7 @@ class GalleryItemFactory extends Factory
     public function definition(): array
     {
         return [
+            'unit_id' => null,
             'category' => 'villas',
             'caption' => ['id' => 'Tampak depan villa', 'en' => 'Front view of the villa'],
             'sort_order' => 0,

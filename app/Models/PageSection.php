@@ -16,6 +16,13 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Translatable\Attributes\Translatable;
 use Spatie\Translatable\HasTranslations;
 
+/**
+ * @property PageSectionType $type
+ * @property array<string, mixed> $content
+ * @property array<string, mixed> $settings
+ * @property int $sort_order
+ * @property bool $is_active
+ */
 #[Fillable(['page', 'key', 'type', 'content', 'settings', 'sort_order', 'is_active'])]
 #[Translatable('content')]
 class PageSection extends Model implements HasMedia
@@ -40,18 +47,21 @@ class PageSection extends Model implements HasMedia
         ];
     }
 
+    /** @param Builder<static> $query */
     #[Scope]
     protected function forPage(Builder $query, string $page): void
     {
         $query->where('page', $page);
     }
 
+    /** @param Builder<static> $query */
     #[Scope]
     protected function active(Builder $query): void
     {
         $query->where('is_active', true);
     }
 
+    /** @param Builder<static> $query */
     #[Scope]
     protected function ordered(Builder $query): void
     {

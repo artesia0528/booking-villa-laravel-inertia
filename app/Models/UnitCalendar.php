@@ -26,6 +26,7 @@ class UnitCalendar extends Model
         ];
     }
 
+    /** @return BelongsTo<Unit, $this> */
     public function unit(): BelongsTo
     {
         return $this->belongsTo(Unit::class);

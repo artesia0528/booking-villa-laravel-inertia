@@ -22,6 +22,7 @@ class Amenity extends Model
     /** @var list<string> */
     public array $translatable = ['name'];
 
+    /** @return BelongsToMany<Unit, $this> */
     public function units(): BelongsToMany
     {
         return $this->belongsToMany(Unit::class, 'amenity_unit');

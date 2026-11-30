@@ -64,7 +64,7 @@ final class PriceCalculator
                 ->sortByDesc(fn (RateRule $rule): int => $rule->id)
                 ->first();
 
-            $rate = $matchedRule?->price ?? $unit->base_price;
+            $rate = $matchedRule === null ? $unit->base_price : $matchedRule->price;
             $nightTotal = $rate * $quantity;
             $subtotal += $nightTotal;
 

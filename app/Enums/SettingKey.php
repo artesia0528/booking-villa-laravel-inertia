@@ -7,6 +7,7 @@ namespace App\Enums;
 enum SettingKey: string
 {
     case WhatsappNumber = 'whatsapp_number';
+    case Limit = 'limit';
     case WhatsappMessage = 'whatsapp_message';
     case BadgeSavings = 'badge_savings';
     case Terms = 'terms';
@@ -15,7 +16,7 @@ enum SettingKey: string
 
     public function isTranslatedText(): bool
     {
-        return $this !== self::WhatsappNumber;
+        return ! in_array($this, [self::WhatsappNumber, self::Limit], true);
     }
 
     /**
@@ -25,6 +26,7 @@ enum SettingKey: string
     {
         return match ($this) {
             self::WhatsappNumber => '6281234567890',
+            self::Limit => '3',
             self::WhatsappMessage => [
                 'id' => 'Halo, saya tertarik dengan {{unit}} untuk {{dates}}.',
                 'en' => 'Hi, I am interested in {{unit}} for {{dates}}.',
