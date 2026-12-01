@@ -8,6 +8,8 @@ use App\Models\Booking;
 use App\Models\Faq;
 use App\Models\GalleryItem;
 use App\Models\PageSection;
+use App\Models\Property;
+use App\Models\Setting;
 use App\Models\Testimonial;
 use App\Models\Unit;
 use App\Models\User;
@@ -25,6 +27,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -58,7 +61,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDefaults();
         $this->configureAdminAuthorization();
 
-        foreach ([PageSection::class, Testimonial::class, Faq::class, GalleryItem::class, Unit::class] as $model) {
+        foreach ([PageSection::class, Testimonial::class, Faq::class, GalleryItem::class, Unit::class, Property::class, Setting::class, Media::class] as $model) {
             $model::observe(ContentCacheObserver::class);
         }
     }

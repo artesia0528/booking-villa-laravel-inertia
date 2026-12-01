@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Support\PageSectionCache;
+use App\Support\ContentCache;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -21,6 +21,6 @@ class DatabaseSeeder extends Seeder
             ContentSeeder::class,
         ]);
 
-        PageSectionCache::forgetAll();
+        ContentCache::bump();
     }
 }

@@ -24,6 +24,7 @@ class SettingForm
                 TextInput::make('single_value')
                     ->label(__('admin.fields.value'))
                     ->formatStateUsing(fn (?Setting $record): mixed => is_string($value = $record?->getAttribute('value')) ? $value : null)
+                    ->url(fn (Get $get): bool => SettingKey::tryFrom((string) $get('key'))?->isUrl() === true)
                     ->visible(fn (Get $get): bool => ! self::isTranslated($get('key'))),
                 TextInput::make('value.id')
                     ->label(__('admin.fields.value').' · '.config('locales.id'))

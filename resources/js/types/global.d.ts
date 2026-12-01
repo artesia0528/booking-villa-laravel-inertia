@@ -1,5 +1,6 @@
 import type { Directive } from 'vue';
 import type { Auth } from '@/types/auth';
+import type { PublicSettings, PublicSite } from '@/types/public';
 
 // Extend ImportMeta interface for Vite...
 declare module 'vite/client' {
@@ -20,6 +21,9 @@ declare module '@inertiajs/core' {
             name: string;
             locale: string;
             auth: Auth;
+            site: PublicSite;
+            settings: PublicSettings;
+            booking: { web_checkout_enabled: boolean };
             sidebarOpen: boolean;
             [key: string]: unknown;
         };

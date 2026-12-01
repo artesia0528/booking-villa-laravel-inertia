@@ -7,16 +7,37 @@ namespace App\Enums;
 enum SettingKey: string
 {
     case WhatsappNumber = 'whatsapp_number';
-    case Limit = 'limit';
     case WhatsappMessage = 'whatsapp_message';
     case BadgeSavings = 'badge_savings';
-    case Terms = 'terms';
-    case Privacy = 'privacy';
-    case Cancellation = 'cancellation';
+    case InstagramUrl = 'instagram_url';
+    case FacebookUrl = 'facebook_url';
+    case TiktokUrl = 'tiktok_url';
+    case Limit = 'limit';
+
+    /**
+     * @return list<self>
+     */
+    public static function publicKeys(): array
+    {
+        return [
+            self::WhatsappNumber,
+            self::WhatsappMessage,
+            self::BadgeSavings,
+            self::InstagramUrl,
+            self::FacebookUrl,
+            self::TiktokUrl,
+        ];
+    }
 
     public function isTranslatedText(): bool
     {
-        return ! in_array($this, [self::WhatsappNumber, self::Limit], true);
+        return ! in_array($this, [self::WhatsappNumber, self::Limit], true)
+            && ! $this->isUrl();
+    }
+
+    public function isUrl(): bool
+    {
+        return in_array($this, [self::InstagramUrl, self::FacebookUrl, self::TiktokUrl], true);
     }
 
     /**
@@ -35,18 +56,9 @@ enum SettingKey: string
                 'id' => 'Hemat 15%',
                 'en' => 'Save 15%',
             ],
-            self::Terms => [
-                'id' => 'Syarat dan ketentuan berlaku untuk setiap pemesanan.',
-                'en' => 'Terms and conditions apply to every booking.',
-            ],
-            self::Privacy => [
-                'id' => 'Data tamu hanya digunakan untuk keperluan pemesanan.',
-                'en' => 'Guest data is used only for booking purposes.',
-            ],
-            self::Cancellation => [
-                'id' => 'Pembatalan mengikuti kebijakan yang berlaku.',
-                'en' => 'Cancellations follow the applicable policy.',
-            ],
+            self::InstagramUrl => '',
+            self::FacebookUrl => '',
+            self::TiktokUrl => '',
         };
     }
 }

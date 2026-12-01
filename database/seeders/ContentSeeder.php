@@ -8,6 +8,7 @@ use App\Enums\SettingKey;
 use App\Models\Faq;
 use App\Models\Setting;
 use App\Models\Testimonial;
+use App\Support\MediaConversions;
 use Illuminate\Database\Seeder;
 
 class ContentSeeder extends Seeder
@@ -17,10 +18,12 @@ class ContentSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->seedSettings();
-        $this->call(PageSectionSeeder::class);
-        $this->seedTestimonials();
-        $this->seedFaqs();
+        MediaConversions::withoutQueue(function (): void {
+            $this->seedSettings();
+            $this->call(PageSectionSeeder::class);
+            $this->seedTestimonials();
+            $this->seedFaqs();
+        });
     }
 
     private function seedSettings(): void

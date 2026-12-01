@@ -10,7 +10,6 @@ use App\Models\BlockedDate;
 use App\Models\Booking;
 use App\Models\BookingNight;
 use App\Models\Unit;
-use InvalidArgumentException;
 
 test('creates a pending booking with a priced snapshot and reserved nights', function () {
     $unit = Unit::factory()->create([

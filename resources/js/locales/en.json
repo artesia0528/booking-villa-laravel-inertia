@@ -124,7 +124,20 @@
         "subtitle": "Pick your dates, choose a villa, and book with confidence.",
         "description": "We make stays simple, transparent, and comfortable for you and the people you love."
     },
+    "public": {
+        "skip_to_content": "Skip to content",
+        "book_whatsapp": "Book via WhatsApp",
+        "contact": "Contact",
+        "follow": "Follow",
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "discover": "Explore",
+        "rating": "{rating} out of 5"
+    },
     "dashboard": {
+        "placeholder_title": "Dashboard is ready for the next phase",
+        "placeholder_body": "Operational summaries will be added in a later phase.",
         "eyebrow": "Pantai Sari Retreat",
         "hero_title": "Stay closer to the sea",
         "hero_subtitle": "A tropical villa with room to pause.",

@@ -10,6 +10,7 @@
         "filament/filament": "^5.12",
         "filament/spatie-laravel-media-library-plugin": "^5.12",
         "inertiajs/inertia-laravel": "^3.0",
+        "league/commonmark": "^2.10",
         "laravel/chisel": "^0.1.0",
         "laravel/fortify": "^1.37.2",
         "laravel/framework": "^13.17",
@@ -67,6 +68,7 @@
         "ci:check": [
             "Composer\\Config::disableProcessTimeout",
             "npm run check",
+            "npm run test:js",
             "npm run types:check",
             "@test"
         ],

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\PageSectionType;
+use App\Support\MediaConversions;
 use Database\Factories\PageSectionFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Scope;
@@ -72,5 +73,7 @@ class PageSection extends Model implements HasMedia
     {
         $this->addMediaCollection('background')->singleFile();
         $this->addMediaCollection('images');
+        MediaConversions::register($this, ['background'], true, true);
+        MediaConversions::register($this, ['images']);
     }
 }

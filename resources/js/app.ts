@@ -7,13 +7,14 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { initializeFlashToast } from '@/lib/flashToast';
+import { localeFrom } from '@/lib/locale';
+import type { PublicSite } from '@/types/public';
+import PublicLayout from '@/layouts/PublicLayout.vue';
 import { setUrlDefaults } from '@/wayfinder';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Villa';
-const pathLocale = window.location.pathname.split('/')[1];
-const initialLocale: 'id' | 'en' = ['id', 'en'].includes(pathLocale)
-    ? (pathLocale as 'id' | 'en')
-    : 'id';
+let siteName = appName;
+const initialLocale = localeFrom(undefined);
 
 const i18n = createI18n({
     legacy: false,
@@ -26,10 +27,7 @@ const i18n = createI18n({
 setUrlDefaults(() => ({ locale: i18n.global.locale.value }));
 
 router.on('navigate', (event) => {
-    const requestedLocale = String(
-        event.detail.page.props.locale ?? initialLocale,
-    );
-    const locale: 'id' | 'en' = requestedLocale === 'en' ? 'en' : 'id';
+    const locale = localeFrom(event.detail.page.props.locale ?? initialLocale);
 
     if (locale !== i18n.global.locale.value) {
         i18n.global.locale.value = locale;
@@ -41,11 +39,11 @@ router.on('navigate', (event) => {
 });
 
 void createInertiaApp({
-    title: (title) => (title ? `${title} - ${appName}` : appName),
+    title: (title) => (title ? `${title} - ${siteName}` : siteName),
     layout: (name) => {
         switch (true) {
             case name === 'Welcome':
-                return null;
+                return PublicLayout;
             case name.startsWith('auth/'):
                 return AuthLayout;
             case name.startsWith('settings/'):
@@ -55,9 +53,10 @@ void createInertiaApp({
         }
     },
     withApp: (app, { page }) => {
-        const requestedLocale = String(page.props.locale ?? initialLocale);
-        const locale: 'id' | 'en' = requestedLocale === 'en' ? 'en' : 'id';
+        const locale = localeFrom(page.props.locale ?? initialLocale);
+        const site = page.props.site as PublicSite | undefined;
 
+        siteName = site?.name || appName;
         i18n.global.locale.value = locale;
 
         if (typeof document !== 'undefined') {

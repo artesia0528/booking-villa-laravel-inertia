@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
+import { home } from '@/routes';
 
 const { locale, t } = useI18n();
 
@@ -11,15 +12,7 @@ function switchTo(nextLocale: 'id' | 'en'): void {
         return;
     }
 
-    const segments = window.location.pathname.split('/').filter(Boolean);
-
-    if (['id', 'en'].includes(segments[0] ?? '')) {
-        segments[0] = nextLocale;
-    } else {
-        segments.unshift(nextLocale);
-    }
-
-    router.visit(`/${segments.join('/')}`, {
+    router.visit(home({ locale: nextLocale }).url, {
         preserveScroll: true,
     });
 }

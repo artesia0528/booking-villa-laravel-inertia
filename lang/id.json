@@ -143,6 +143,7 @@
     "admin.fields.question": "Pertanyaan",
     "admin.fields.advanced": "Lanjutan",
     "admin.fields.booking": "Pemesanan",
+    "admin.helpers.markdown_heading": "Mulai judul konten dengan ## agar ditampilkan sebagai heading.",
     "admin.payment_type.payment": "Pembayaran",
     "admin.payment_type.refund": "Pengembalian dana",
     "admin.source.web": "Situs web",

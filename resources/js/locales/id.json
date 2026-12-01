@@ -124,7 +124,20 @@
         "subtitle": "Pilih tanggal, pilih villa, dan pesan dengan tenang.",
         "description": "Kami menyiapkan pengalaman menginap yang sederhana, transparan, dan nyaman untuk Anda dan orang tersayang."
     },
+    "public": {
+        "skip_to_content": "Lewati ke konten",
+        "book_whatsapp": "Pesan via WhatsApp",
+        "contact": "Kontak",
+        "follow": "Ikuti",
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "tiktok": "TikTok",
+        "discover": "Jelajahi",
+        "rating": "{rating} dari 5"
+    },
     "dashboard": {
+        "placeholder_title": "Dasbor siap dikembangkan",
+        "placeholder_body": "Ringkasan operasional akan ditambahkan pada fase berikutnya.",
         "eyebrow": "Pantai Sari Retreat",
         "hero_title": "Menginap lebih dekat dengan laut",
         "hero_subtitle": "Villa tropis dengan ruang untuk berhenti sejenak.",

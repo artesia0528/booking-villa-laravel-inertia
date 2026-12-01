@@ -162,3 +162,33 @@
         font-weight: 500;
     }
 }
+
+@layer utilities {
+    .content-wrap {
+        @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+    }
+
+    .section-pad {
+        @apply py-20 md:py-28;
+    }
+
+    .text-display {
+        font-size: clamp(2.75rem, 6vw, 5.5rem);
+        line-height: 0.95;
+    }
+
+    .text-lede {
+        @apply text-lg leading-8 text-ink-soft;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

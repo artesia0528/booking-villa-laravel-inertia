@@ -15,6 +15,7 @@ use App\Models\RateRule;
 use App\Models\Unit;
 use App\Models\UnitCalendar;
 use App\Models\UnitRoom;
+use App\Support\MediaConversions;
 use Illuminate\Database\Seeder;
 use Spatie\MediaLibrary\HasMedia;
 
@@ -24,6 +25,13 @@ class VillaSeeder extends Seeder
      * Run the database seeds.
      */
     public function run(): void
+    {
+        MediaConversions::withoutQueue(function (): void {
+            $this->seedAll();
+        });
+    }
+
+    private function seedAll(): void
     {
         $property = Property::firstOrCreate([
             'slug' => 'pantai-sari-retreat',

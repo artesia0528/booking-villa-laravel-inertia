@@ -20,6 +20,12 @@
         @endforeach
         <link rel="alternate" hreflang="x-default" href="{{ $localizedUrl(config('app.locale')) }}">
 
+        @if (\App\Support\PublicCanonical::noIndex(request()))
+            <meta name="robots" content="noindex,nofollow">
+        @else
+            <link rel="canonical" href="{{ \App\Support\PublicCanonical::for(request(), $currentLocale) }}">
+        @endif
+
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
         <script>
             (function() {

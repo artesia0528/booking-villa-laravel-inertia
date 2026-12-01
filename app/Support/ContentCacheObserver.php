@@ -4,39 +4,30 @@ declare(strict_types=1);
 
 namespace App\Support;
 
-use App\Models\PageSection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 final class ContentCacheObserver
 {
-    public function updating(PageSection $pageSection): void
-    {
-        PageSectionCache::forgetPage((string) $pageSection->getRawOriginal('page'));
-    }
-
     public function saved(Model $model): void
     {
-        $this->invalidate($model);
+        $this->invalidate();
     }
 
     public function deleted(Model $model): void
     {
-        $this->invalidate($model);
+        $this->invalidate();
     }
 
     public function restored(Model $model): void
     {
-        $this->invalidate($model);
+        $this->invalidate();
     }
 
-    private function invalidate(Model $model): void
+    private function invalidate(): void
     {
-        if ($model instanceof PageSection) {
-            PageSectionCache::forgetPage($model->page);
-
-            return;
-        }
-
-        PageSectionCache::forgetAll();
+        DB::afterCommit(function (): void {
+            ContentCache::bump();
+        });
     }
 }

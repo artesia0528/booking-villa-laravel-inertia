@@ -2,7 +2,13 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\Resources\Public\PublicSettingsResource;
+use App\Http\Resources\Public\PublicSiteResource;
+use App\Models\Property;
+use App\Models\Setting;
+use App\Support\ContentCache;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -39,8 +45,29 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'locale' => app()->getLocale(),
+            'site' => fn (): array => Cache::remember(
+                ContentCache::key('site', (string) app()->getLocale()),
+                3600,
+                fn (): array => PublicSiteResource::make(
+                    Property::query()
+                        ->where('is_active', true)
+                        ->with('media')
+                        ->orderBy('sort_order')
+                        ->first(),
+                )->resolve(),
+            ),
+            'settings' => fn (): array => Cache::remember(
+                ContentCache::key('settings', (string) app()->getLocale()),
+                3600,
+                fn (): array => PublicSettingsResource::make(
+                    Setting::query()->get()->keyBy('key'),
+                )->resolve(),
+            ),
+            'booking' => [
+                'web_checkout_enabled' => config('booking.web_checkout_enabled'),
+            ],
             'auth' => [
-                'user' => $request->user(),
+                'user' => fn () => $request->user()?->only('id', 'name', 'email'),
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

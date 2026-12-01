@@ -143,6 +143,7 @@
     "admin.fields.question": "Question",
     "admin.fields.advanced": "Advanced",
     "admin.fields.booking": "Booking",
+    "admin.helpers.markdown_heading": "Start content headings with ## so they render as headings.",
     "admin.payment_type.payment": "Payment",
     "admin.payment_type.refund": "Refund",
     "admin.source.web": "Website",

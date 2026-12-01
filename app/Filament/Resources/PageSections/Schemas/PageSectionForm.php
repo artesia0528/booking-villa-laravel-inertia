@@ -6,6 +6,7 @@ use App\Enums\PageSectionType;
 use App\Models\PageSection;
 use App\Support\MediaAltFields;
 use App\Support\SectionRegistry;
+use Filament\Forms\Components\MarkdownEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -70,7 +71,10 @@ class PageSectionForm
                 foreach (SectionRegistry::contentFields($type) as $definition) {
                     $key = $definition['key'];
                     $field = $definition['control'] === 'textarea'
-                        ? Textarea::make("content.{$locale}.{$key}")
+                        ? ($key === 'body' && $type === PageSectionType::Text
+                            ? MarkdownEditor::make("content.{$locale}.{$key}")
+                                ->helperText(__('admin.helpers.markdown_heading'))
+                            : Textarea::make("content.{$locale}.{$key}"))
                         : TextInput::make("content.{$locale}.{$key}");
 
                     $fields[] = $field

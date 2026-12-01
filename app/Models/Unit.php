@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\UnitType;
+use App\Support\MediaConversions;
 use Database\Factories\UnitFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -164,5 +165,7 @@ class Unit extends Model implements HasMedia
     {
         $this->addMediaCollection('cover')->singleFile();
         $this->addMediaCollection('gallery');
+        MediaConversions::register($this, ['cover'], true, true);
+        MediaConversions::register($this, ['gallery']);
     }
 }

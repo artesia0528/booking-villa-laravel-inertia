@@ -3,6 +3,7 @@
 use App\Filament\Resources\PageSections\Schemas\PageSectionForm;
 use App\Filament\Resources\Settings\Schemas\SettingForm;
 use App\Models\PageSection;
+use App\Models\Setting;
 use App\Models\Testimonial;
 use App\Models\Unit;
 use App\Support\MediaAltFields;
@@ -28,16 +29,17 @@ test('the page section seeder is idempotent and keeps bilingual content', functi
         ->and(PageSection::query()->where('page', 'legal')->exists())->toBeFalse();
 });
 
-test('saving a page section flushes its cached translations', function () {
+test('saving a page section invalidates cached public content', function () {
     $section = PageSection::factory()->create(['page' => 'home']);
+    $oldKey = PageSectionCache::key('home', 'id');
 
-    Cache::put(PageSectionCache::key('home', 'id'), 'stale');
-    Cache::put(PageSectionCache::key('home', 'en'), 'stale');
+    Cache::put($oldKey, 'stale');
 
     $section->update(['sort_order' => 5]);
+    $newKey = PageSectionCache::key('home', 'id');
 
-    expect(Cache::has(PageSectionCache::key('home', 'id')))->toBeFalse();
-    expect(Cache::has(PageSectionCache::key('home', 'en')))->toBeFalse();
+    expect($newKey)->not->toBe($oldKey)
+        ->and(Cache::has($newKey))->toBeFalse();
 });
 
 test('page section normalization keeps only fields registered for the selected type', function () {
@@ -68,7 +70,7 @@ test('setting normalization stores scalar and translated values separately', fun
         'value' => ['id' => 'ignored', 'en' => 'ignored'],
     ]);
     $translated = SettingForm::normalize([
-        'key' => 'terms',
+        'key' => 'badge_savings',
         'single_value' => 'ignored',
         'value' => ['id' => 'Syarat', 'en' => 'Terms'],
     ]);
@@ -79,24 +81,55 @@ test('setting normalization stores scalar and translated values separately', fun
     expect($translated)->not->toHaveKey('single_value');
 });
 
-test('changing a page section flushes both the old and new page cache', function () {
+test('changing a page section invalidates every cached public page', function () {
     $section = PageSection::factory()->create(['page' => 'home']);
+    $oldKey = PageSectionCache::key('home', 'id');
 
-    Cache::put(PageSectionCache::key('home', 'id'), 'stale');
+    Cache::put($oldKey, 'stale');
     Cache::put(PageSectionCache::key('about', 'id'), 'stale');
 
     $section->update(['page' => 'about']);
+    $newKey = PageSectionCache::key('home', 'id');
 
-    expect(Cache::has(PageSectionCache::key('home', 'id')))->toBeFalse()
-        ->and(Cache::has(PageSectionCache::key('about', 'id')))->toBeFalse();
+    expect($newKey)->not->toBe($oldKey)
+        ->and(Cache::has($newKey))->toBeFalse();
 });
 
-test('saving editorial content flushes the cached public page', function () {
-    Cache::put(PageSectionCache::key('home', 'id'), 'stale');
+test('saving editorial content invalidates the cached public page', function () {
+    $oldKey = PageSectionCache::key('home', 'id');
+
+    Cache::put($oldKey, 'stale');
 
     Testimonial::factory()->create(['guest_name' => 'Tamu']);
+    $newKey = PageSectionCache::key('home', 'id');
 
-    expect(Cache::has(PageSectionCache::key('home', 'id')))->toBeFalse();
+    expect($newKey)->not->toBe($oldKey)
+        ->and(Cache::has($newKey))->toBeFalse();
+});
+
+test('saving a setting invalidates the cached public page', function () {
+    $oldKey = PageSectionCache::key('home', 'id');
+
+    Cache::put($oldKey, 'stale');
+
+    Setting::factory()->create();
+    $newKey = PageSectionCache::key('home', 'id');
+
+    expect($newKey)->not->toBe($oldKey)
+        ->and(Cache::has($newKey))->toBeFalse();
+});
+
+test('saving media invalidates the cached public page', function () {
+    $unit = Unit::factory()->create();
+    $oldKey = PageSectionCache::key('home', 'id');
+
+    Cache::put($oldKey, 'stale');
+
+    $unit->addMediaFromString('cover')->usingFileName('cover.txt')->toMediaCollection('cover');
+    $newKey = PageSectionCache::key('home', 'id');
+
+    expect($newKey)->not->toBe($oldKey)
+        ->and(Cache::has($newKey))->toBeFalse();
 });
 
 test('media alt custom properties are used with a translated fallback', function () {
