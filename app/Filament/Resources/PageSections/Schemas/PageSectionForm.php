@@ -20,10 +20,7 @@ class PageSectionForm
     public static function configure(Schema $schema): Schema
     {
         $heroVisible = fn (Get $get): bool => $get('type') === PageSectionType::Hero->value;
-        $imagesVisible = fn (Get $get): bool => in_array($get('type'), [
-            PageSectionType::ImageText->value,
-            PageSectionType::Gallery->value,
-        ], true);
+        $imagesVisible = fn (Get $get): bool => $get('type') === PageSectionType::ImageText->value;
 
         $backgroundAlt = array_map(
             fn ($field) => $field->visible($heroVisible),

@@ -180,6 +180,21 @@
     .text-lede {
         @apply text-lg leading-8 text-ink-soft;
     }
+
+    .rounded-arch {
+        border-radius: 100px 100px var(--radius-card) var(--radius-card);
+    }
+
+    .reveal-hidden {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    .reveal-in {
+        transition:
+            opacity 0.6s ease-out,
+            transform 0.6s ease-out;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

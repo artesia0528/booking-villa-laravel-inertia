@@ -45,6 +45,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'locale' => app()->getLocale(),
+            'locales' => array_keys(config('locales')),
             'site' => fn (): array => Cache::remember(
                 ContentCache::key('site', (string) app()->getLocale()),
                 3600,
@@ -53,6 +54,7 @@ class HandleInertiaRequests extends Middleware
                         ->where('is_active', true)
                         ->with('media')
                         ->orderBy('sort_order')
+                        ->orderBy('id')
                         ->first(),
                 )->resolve(),
             ),

@@ -20,6 +20,7 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             locale: string;
+            locales: string[];
             auth: Auth;
             site: PublicSite;
             settings: PublicSettings;

@@ -9,11 +9,13 @@ const props = withDefaults(
         title?: string;
         description?: string;
         image?: string;
+        preload?: { href: string; srcset: string; sizes: string };
     }>(),
     {
         title: '',
         description: '',
         image: '',
+        preload: undefined,
     },
 );
 
@@ -38,6 +40,15 @@ const image = computed(() => props.image);
         <meta
             property="og:locale"
             :content="locale === 'id' ? 'id_ID' : 'en_US'"
+        />
+        <link
+            v-if="preload?.href"
+            rel="preload"
+            as="image"
+            :href="preload.href"
+            :imagesrcset="preload.srcset"
+            :imagesizes="preload.sizes"
+            fetchpriority="high"
         />
     </Head>
 </template>

@@ -1,43 +1,56 @@
 <script setup lang="ts">
-import { router } from '@inertiajs/vue3';
+import { computed } from 'vue';
+import { router, usePage } from '@inertiajs/vue3';
 import { useI18n } from 'vue-i18n';
-import { home } from '@/routes';
+import { urlWithLocale } from '@/lib/locale';
 
 const { locale, t } = useI18n();
+const page = usePage();
 
-const options = ['id', 'en'] as const;
+const options = computed<string[]>(() => page.props.locales as string[]);
 
-function switchTo(nextLocale: 'id' | 'en'): void {
+function switchTo(nextLocale: string): void {
     if (nextLocale === locale.value) {
         return;
     }
 
-    router.visit(home({ locale: nextLocale }).url, {
-        preserveScroll: true,
-    });
+    router.visit(
+        urlWithLocale(
+            page.url,
+            options.value,
+            nextLocale,
+            window.location.hash,
+        ),
+        {
+            preserveScroll: true,
+        },
+    );
 }
 </script>
 
 <template>
     <div
-        class="inline-flex items-center gap-1 rounded-full border border-dune bg-white p-1"
+        class="inline-flex min-h-11 items-center gap-1 text-xs font-semibold tracking-wider uppercase"
         role="group"
         :aria-label="t('common.language_switcher')"
     >
-        <button
-            v-for="option in options"
-            :key="option"
-            type="button"
-            class="rounded-full px-2.5 py-1 text-xs font-semibold tracking-wider uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lagoon"
-            :class="
-                locale === option
-                    ? 'bg-clay-dark text-white'
-                    : 'text-ink-soft hover:text-ink'
-            "
-            :aria-pressed="locale === option"
-            @click="switchTo(option)"
-        >
-            {{ option }}
-        </button>
+        <template v-for="(option, index) in options" :key="option">
+            <span v-if="index > 0" aria-hidden="true" class="opacity-60"
+                >|</span
+            >
+            <button
+                type="button"
+                class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-input px-2 transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+                :class="
+                    locale === option
+                        ? 'font-bold underline underline-offset-4'
+                        : 'opacity-75'
+                "
+                :aria-current="locale === option ? 'true' : undefined"
+                @click="switchTo(option)"
+            >
+                {{ option.toUpperCase() }}
+            </button>
+        </template>
     </div>
 </template>

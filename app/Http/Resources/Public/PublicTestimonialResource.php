@@ -8,8 +8,10 @@ use App\Models\Testimonial;
 use App\Support\PublicImageData;
 use App\Support\PublicTranslation;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Attributes\PreserveKeys;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+#[PreserveKeys]
 final class PublicTestimonialResource extends JsonResource
 {
     /**

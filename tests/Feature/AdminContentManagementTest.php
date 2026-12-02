@@ -20,7 +20,7 @@ test('the page section seeder is idempotent and keeps bilingual content', functi
         ->where('key', 'hero')
         ->firstOrFail();
 
-    expect(PageSection::query()->count())->toBe(11);
+    expect(PageSection::query()->count())->toBe(15);
     expect($section->getTranslation('content', 'en')['title'])->toBe('Stay closer to the sea');
     expect($section->getTranslation('content', 'id')['title'])->toBe('Menginap lebih dekat dengan laut')
         ->and(PageSection::query()->where('page', 'legal-terms')->exists())->toBeTrue()
@@ -61,6 +61,21 @@ test('page section normalization keeps only fields registered for the selected t
     ]);
     expect($normalized['content']['en']['title'])->toBe('Title');
     expect($normalized['settings'])->toBe(['overlay' => 0.7, 'cta_route' => '']);
+});
+
+test('experience cards keep bilingual copy and optional navigation targets', function () {
+    $normalized = PageSectionForm::normalize([
+        'type' => 'cards',
+        'content' => [
+            'id' => ['card_1_title' => 'Ruang berkumpul', 'card_4_body' => 'Lihat detail ruang.'],
+            'en' => ['card_1_title' => 'Shared spaces', 'card_4_body' => 'View the space details.'],
+        ],
+        'settings' => ['card_2_target' => 'story', 'card_4_target' => 'gallery', 'unexpected' => 'drop'],
+    ]);
+
+    expect($normalized['content']['id']['card_1_title'])->toBe('Ruang berkumpul')
+        ->and($normalized['content']['en']['card_4_body'])->toBe('View the space details.')
+        ->and($normalized['settings'])->toBe(['card_2_target' => 'story', 'card_4_target' => 'gallery']);
 });
 
 test('setting normalization stores scalar and translated values separately', function () {

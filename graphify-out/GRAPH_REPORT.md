@@ -1,70 +1,70 @@
 # Graph Report - booking-villa-laravel-inertia  (2026-12-02)
 
 ## Corpus Check
-- 514 files · ~78,042 words
+- 535 files · ~84,139 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 25 file(s) not represented in the graph (top: (none) 18, .xml 2, .css 2)
 
 ## Summary
-- 2106 nodes · 4458 edges · 153 communities (96 shown, 13 thin omitted)
+- 2198 nodes · 4678 edges · 157 communities (99 shown, 13 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 35 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d7f677d2`
+- Built from commit: `407be03b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Filament\Tables\Columns\IconColumn
-- SheetContent.vue
-- button/index.ts
+- ProfileController.php
+- DashboardPeriod
+- @inertiajs/vue3
 - User
 - DialogContent.vue
 - What You Must Do When Invoked
-- app.ts
+- useAppearance.ts
 - Filament\Tables\Table
-- select/index.ts
-- @vueuse/core
-- TooltipContent.vue
-- SidebarProvider.vue
+- reka-ui
+- NavigationMenu.vue
+- SidebarMenuButton.vue
+- BookingNight
 - AdminPanelProvider.php
 - design.md — Coastal Tropical Luxury
 - package.json
 - compilerOptions
-- Illuminate\Database\Eloquent\Factories\Factory
+- Unit
 - vue
-- Filament\Actions\CreateAction
+- Property
 - aliases
 - dependencies
-- BookingsTable.php
-- @inertiajs/vue3
+- CreateBooking
+- LanguageSwitcher.vue
 - Illuminate\Database\Migrations\Migration
 - Layout.vue
-- reka-ui
+- @vueuse/core
 - require
 - scripts
-- Collapsible.vue
+- PasswordValidationRules
 - bootstrap/app.php
 - composer.json
 - require-dev
 - Booking engine
 - Laravel\Fortify\Features
-- PageSection
-- devDependencies
-- SettingKey
+- Illuminate\Support\Str
+- RevenueOverview.php
+- Setting
 - graphify reference: extra exports and benchmark
 - Visual first design
 - FaqResource
-- NavUser.vue
+- @lucide/vue
 - Xendit payments
-- GalleryItemResource
-- SidebarMenuSkeleton.vue
+- BlockedDateResource
+- PageSection
 - config
 - Booking
-- AppServiceProvider
+- AppHeader.vue
 - global.d.ts
-- StayQueryRequest
+- FortifyServiceProvider.php
 - Dua bahasa (id / en)
 - Filament admin
 - graphify reference: query, path, explain
@@ -72,104 +72,107 @@
 - Inertia + Vue frontend (sisi publik)
 - CMS section halaman
 - Filament\Schemas\Schema
-- @lucide/vue
+- AmenitiesRelationManager.php
 - Filament\Resources\Pages\EditRecord
 - psr-4
 - laravel
 - logging.php
 - Domain model villa
 - Illuminate\Database\Eloquent\Model
-- RateRule
-- types/index.ts
+- Addon
+- sidebar/index.ts
 - graphify reference: add a URL and watch a folder
 - graphify reference: commit hook and native CLAUDE.md integration
 - graphify reference: incremental update and cluster-only
-- ContentCache
-- BookingOperationsReport
+- AppServiceProvider.php
+- Filament\Resources\Pages\CreateRecord
 - SettingResource
-- FortifyServiceProvider.php
-- Welcome.vue
+- Sonner.vue
+- AppImage.vue
 - opencode.json
 - graphify.js
 - graphify reference: GitHub clone and cross-repo merge
 - graphify reference: transcribe video and audio
-- Filament\Resources\Pages\CreateRecord
-- DashboardPeriod
+- dropdown-menu/index.ts
+- AdminAccessTest.php
 - Illuminate\Http\Request
 - extraction-spec.md
 - create-booking.md
-- Sidebar.vue
-- Dashboard
-- Filament\Resources\Resource
+- SidebarProvider.vue
+- public.ts
+- Illuminate\Support\Facades\Schema
+- SheetContent.vue
 - PageSectionResource
 - PublicSeoTest.php
-- AdminAccessTest.php
+- SettingKey
 - Illuminate\Database\Schema\Blueprint
-- AddonResource
-- Illuminate\Support\Str
-- ManageContent.php
-- BlockedDate
-- RateRuleResource
-- optionalDependencies
-- PageSectionType
-- Alert.vue
-- Filament\Resources\Pages\ListRecords
-- Unit
-- UnitsTable.php
-- UserRole
-- lib/utils.ts
 - BackedEnum
-- BlockedDateResource
-- scripts
-- Illuminate\Support\Facades\Schema
-- console.php
-- User.php
-- overrides
+- BookingStatus
+- StayQueryRequest
+- Illuminate\Database\Eloquent\Builder
+- RateRuleResource
+- HeroSection.vue
+- Illuminate\Database\Eloquent\Factories\Factory
+- app.ts
+- PageSectionType
+- Badge.vue
+- DropdownMenuRadioItem.vue
+- Pest.php
+- PublicLayout.vue
+- Carbon\CarbonInterface
+- UserFactory
+- UpcomingBookings.php
+- Filament\Resources\Pages\ListRecords
+- CarbonImmutable
+- BlockedDate
+- Welcome.vue
+- PropertyResource
+- AppHead.vue
 
 ## God Nodes (most connected - your core abstractions)
-1. `vue` - 110 edges
-2. `Unit` - 99 edges
+1. `vue` - 121 edges
+2. `Unit` - 102 edges
 3. `cn()` - 90 edges
 4. `reka-ui` - 73 edges
 5. `User` - 70 edges
 6. `Booking` - 67 edges
 7. `DashboardPeriod` - 42 edges
 8. `@vueuse/core` - 41 edges
-9. `@inertiajs/vue3` - 35 edges
-10. `PageSection` - 30 edges
+9. `@inertiajs/vue3` - 38 edges
+10. `PageSection` - 37 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `inertiaAssetVersion()` --calls--> `HandleInertiaRequests`  [EXTRACTED]
-  tests/Feature/AdminAccessTest.php → app/Http/Middleware/HandleInertiaRequests.php
-- `makeScopeTestUnit()` --calls--> `Unit`  [EXTRACTED]
-  tests/Feature/CoveringNightScopeTest.php → app/Models/Unit.php
 - `makePriceCalculatorUnit()` --calls--> `Unit`  [EXTRACTED]
   tests/Feature/PriceCalculatorTest.php → app/Models/Unit.php
 - `DemoBookingSeeder` --references--> `CreateBooking`  [EXTRACTED]
   database/seeders/DemoBookingSeeder.php → app/Actions/CreateBooking.php
-- `attemptBooking()` --calls--> `Unit`  [EXTRACTED]
-  tests/Concurrency/CreateBookingConcurrencyTest.php → app/Models/Unit.php
+- `inertiaAssetVersion()` --calls--> `HandleInertiaRequests`  [EXTRACTED]
+  tests/Feature/AdminAccessTest.php → app/Http/Middleware/HandleInertiaRequests.php
+- `createFeaturedSection()` --calls--> `PageSection`  [EXTRACTED]
+  tests/Feature/HomeSectionsTest.php → app/Models/PageSection.php
+- `createTestimonialsSection()` --calls--> `PageSection`  [EXTRACTED]
+  tests/Feature/HomeSectionsTest.php → app/Models/PageSection.php
 
 ## Import Cycles
 - None detected.
 
-## Communities (153 total, 13 thin omitted)
+## Communities (157 total, 13 thin omitted)
 
-### Community 0 - "Filament\Tables\Columns\IconColumn"
-Cohesion: 0.22
-Nodes (3): AddonsTable, TestimonialsTable, Filament\Tables\Columns\IconColumn
+### Community 0 - "ProfileController.php"
+Cohesion: 0.12
+Nodes (13): Controller, DashboardController, HomeController, ProfileController, SecurityController, ProfileUpdateRequest, Illuminate\Auth\Middleware\RequirePassword, Illuminate\Contracts\Auth\MustVerifyEmail (+5 more)
 
-### Community 1 - "SheetContent.vue"
-Cohesion: 0.22
-Nodes (7): delegatedProps, emits, forwarded, props, SheetContentProps, delegatedProps, props
+### Community 1 - "DashboardPeriod"
+Cohesion: 0.14
+Nodes (4): BookingOperationsReport, DashboardPeriod, RevenueReport, Carbon\CarbonImmutable
 
-### Community 2 - "button/index.ts"
-Cohesion: 0.16
-Nodes (11): passwordInput, Props, inputRef, props, showPassword, Props, inputEmail, props (+3 more)
+### Community 2 - "@inertiajs/vue3"
+Cohesion: 0.15
+Nodes (13): @inertiajs/vue3, passwordInput, Props, inputRef, props, showPassword, Props, inputEmail (+5 more)
 
 ### Community 3 - "User"
-Cohesion: 0.09
-Nodes (5): User, BlockedDatePolicy, BookingPolicy, UnitPolicy, Inertia\Testing\AssertableInertia
+Cohesion: 0.08
+Nodes (11): UserRole, User, BookingPolicy, UnitPolicy, AdminSeeder, Filament\Models\Contracts\FilamentUser, Illuminate\Database\Eloquent\Attributes\Hidden, Illuminate\Foundation\Auth\User (+3 more)
 
 ### Community 4 - "DialogContent.vue"
 Cohesion: 0.06
@@ -179,81 +182,81 @@ Nodes (23): emits, forwarded, props, props, delegatedProps, emits, forwarded, pr
 Cohesion: 0.08
 Nodes (24): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Honesty Rules, Interpreter guard for subcommands, Part A - Structural extraction for code files (+16 more)
 
-### Community 6 - "app.ts"
-Cohesion: 0.11
-Nodes (21): vue-sonner, i18n, initialLocale, { appearance, updateAppearance }, tabs, appearance, getStoredAppearance(), handleSystemThemeChange() (+13 more)
+### Community 6 - "useAppearance.ts"
+Cohesion: 0.23
+Nodes (13): { appearance, updateAppearance }, tabs, appearance, getStoredAppearance(), handleSystemThemeChange(), initializeTheme(), mediaQuery(), prefersDark() (+5 more)
 
 ### Community 7 - "Filament\Tables\Table"
-Cohesion: 0.13
-Nodes (9): BlockedDatesTable, FaqsTable, GalleryItemsTable, PropertiesTable, RateRulesTable, SettingsTable, Filament\Actions\EditAction, Filament\Tables\Columns\TextColumn (+1 more)
+Cohesion: 0.08
+Nodes (21): AddonsTable, BlockedDatesTable, BookingsTable, FaqsTable, GalleryItemsTable, PageSectionsTable, PropertiesTable, RateRulesTable (+13 more)
 
-### Community 8 - "select/index.ts"
-Cohesion: 0.07
-Nodes (19): emits, forwarded, props, delegatedProps, emits, forwarded, props, props (+11 more)
-
-### Community 9 - "@vueuse/core"
+### Community 8 - "reka-ui"
 Cohesion: 0.05
-Nodes (34): class-variance-authority, @vueuse/core, delegatedProps, props, BadgeVariants, delegatedProps, props, navigationMenuTriggerStyle (+26 more)
+Nodes (35): reka-ui, props, delegatedProps, props, props, emits, forwarded, props (+27 more)
 
-### Community 10 - "TooltipContent.vue"
-Cohesion: 0.14
-Nodes (9): emits, forwarded, props, delegatedProps, emits, forwarded, props, props (+1 more)
+### Community 9 - "NavigationMenu.vue"
+Cohesion: 0.06
+Nodes (27): navigationMenuTriggerStyle, delegatedProps, emits, forwarded, props, delegatedProps, emits, forwarded (+19 more)
 
-### Community 11 - "SidebarProvider.vue"
-Cohesion: 0.11
-Nodes (19): emits, isMobile, open, openMobile, props, setOpen(), setOpenMobile(), state (+11 more)
+### Community 10 - "SidebarMenuButton.vue"
+Cohesion: 0.10
+Nodes (15): SidebarMenuButtonVariants, delegatedProps, { isMobile, state }, props, props, SidebarMenuButtonProps, emits, forwarded (+7 more)
+
+### Community 11 - "BookingNight"
+Cohesion: 0.16
+Nodes (6): self, UnitNotAvailableException, BookingNight, Illuminate\Database\QueryException, Illuminate\Database\UniqueConstraintViolationException, Illuminate\Validation\ValidationException
 
 ### Community 12 - "AdminPanelProvider.php"
-Cohesion: 0.09
-Nodes (18): AdminPanelProvider, Filament\Auth\Http\Responses\Contracts\LogoutResponse, Filament\Http\Middleware\Authenticate, Filament\Http\Middleware\AuthenticateSession, Filament\Http\Middleware\DisableBladeIconComponents, Filament\Http\Middleware\DispatchServingFilamentEvent, Filament\Navigation\NavigationGroup, Filament\Navigation\NavigationItem (+10 more)
+Cohesion: 0.05
+Nodes (27): ManageContent, AppServiceProvider, AdminPanelProvider, FortifyServiceProvider, Filament\Auth\Http\Responses\Contracts\LogoutResponse, Filament\Http\Middleware\Authenticate, Filament\Http\Middleware\AuthenticateSession, Filament\Http\Middleware\DisableBladeIconComponents (+19 more)
 
 ### Community 13 - "design.md — Coastal Tropical Luxury"
 Cohesion: 0.10
 Nodes (20): 10. Implementasi Tailwind v4, 11. Panel admin (Filament), 12. Jangan, 1. Karakter, 2. Warna, 3. Tipografi, 4. Bentuk dan ruang, 5. Komponen (+12 more)
 
 ### Community 14 - "package.json"
-Cohesion: 0.09
-Nodes (25): private, $schema, type, clsx, concurrently, @inertiajs/vite, @laravel/multiplex, laravel-vite-plugin (+17 more)
+Cohesion: 0.06
+Nodes (37): optionalDependencies, @laravel/multiplex, lightningcss-linux-x64-gnu, lightningcss-win32-x64-msvc, @rollup/rollup-linux-x64-gnu, @rollup/rollup-win32-x64-msvc, @tailwindcss/oxide-linux-x64-gnu, @tailwindcss/oxide-win32-x64-msvc (+29 more)
 
 ### Community 15 - "compilerOptions"
 Cohesion: 0.10
 Nodes (20): compilerOptions, allowJs, esModuleInterop, forceConsistentCasingInFileNames, isolatedModules, jsx, jsxImportSource, lib (+12 more)
 
-### Community 16 - "Illuminate\Database\Eloquent\Factories\Factory"
-Cohesion: 0.06
-Nodes (16): AddonPricingBasis, UnitType, AddonFactory, AmenityFactory, BlockedDateFactory, BookingAddonFactory, FaqFactory, GalleryItemFactory (+8 more)
+### Community 16 - "Unit"
+Cohesion: 0.12
+Nodes (6): Unit, BlockedDateFactory, RateRuleFactory, UnitCalendarFactory, Illuminate\Database\Eloquent\Relations\HasMany, makeScopeTestUnit()
 
 ### Community 17 - "vue"
-Cohesion: 0.06
-Nodes (26): vue, className, Props, SidebarMenuButtonVariants, props, props, props, props (+18 more)
+Cohesion: 0.04
+Nodes (47): vue, props, props, props, props, props, props, props (+39 more)
 
-### Community 18 - "Filament\Actions\CreateAction"
-Cohesion: 0.18
-Nodes (10): AmenitiesTable, AmenitiesRelationManager, RateRulesRelationManager, UnitRoomsRelationManager, Filament\Actions\AttachAction, Filament\Actions\BulkActionGroup, Filament\Actions\CreateAction, Filament\Actions\DeleteBulkAction (+2 more)
+### Community 18 - "Property"
+Cohesion: 0.25
+Nodes (3): UnitType, Property, UnitFactory
 
 ### Community 19 - "aliases"
 Cohesion: 0.12
 Nodes (15): aliases, components, composables, lib, ui, utils, iconLibrary, $schema (+7 more)
 
 ### Community 20 - "dependencies"
-Cohesion: 0.12
-Nodes (16): dependencies, class-variance-authority, clsx, @inertiajs/vite, @inertiajs/vue3, laravel-vite-plugin, @lucide/vue, motion-v (+8 more)
+Cohesion: 0.05
+Nodes (35): dependencies, class-variance-authority, clsx, @inertiajs/vite, @inertiajs/vue3, laravel-vite-plugin, @lucide/vue, motion-v (+27 more)
 
-### Community 21 - "BookingsTable.php"
-Cohesion: 0.09
-Nodes (15): AvailabilityQuery, CreateBooking, PriceCalculator, BookingSource, BookingStatus, self, UnitNotAvailableException, PriceQuote (+7 more)
+### Community 21 - "CreateBooking"
+Cohesion: 0.21
+Nodes (4): CreateBooking, BookingSource, PriceQuote, InvalidArgumentException
 
-### Community 22 - "@inertiajs/vue3"
-Cohesion: 0.12
-Nodes (15): @inertiajs/vue3, vue-i18n, auth, mainNavItems, page, Props, { whenCurrentUrl }, Props (+7 more)
+### Community 22 - "LanguageSwitcher.vue"
+Cohesion: 0.19
+Nodes (8): { locale, t }, options, page, switchTo(), { title = '', description = '' }, Locale, locales, urlWithLocale()
 
 ### Community 24 - "Layout.vue"
 Cohesion: 0.26
 Nodes (10): currentUrlReactive, page, useCurrentUrl(), isCurrentOrParentUrl(), isCurrentUrl(), whenCurrentUrl(), UseCurrentUrlReturn, { isCurrentOrParentUrl } (+2 more)
 
-### Community 25 - "reka-ui"
+### Community 25 - "@vueuse/core"
 Cohesion: 0.05
-Nodes (36): reka-ui, props, delegatedProps, props, props, emits, forwarded, props (+28 more)
+Nodes (30): @vueuse/core, delegatedProps, emits, forwarded, props, delegatedProps, emits, forwarded (+22 more)
 
 ### Community 26 - "require"
 Cohesion: 0.13
@@ -263,13 +266,13 @@ Nodes (15): require, filament/filament, filament/spatie-laravel-media-library-pl
 Cohesion: 0.15
 Nodes (13): scripts, ci:check, dev, lint, lint:check, post-autoload-dump, post-create-project-cmd, post-root-package-install (+5 more)
 
-### Community 28 - "Collapsible.vue"
-Cohesion: 0.22
-Nodes (5): emits, forwarded, props, props, props
+### Community 28 - "PasswordValidationRules"
+Cohesion: 0.15
+Nodes (10): PasswordValidationRules, PasswordUpdateRequest, ProfileDeleteRequest, TwoFactorAuthenticationRequest, Illuminate\Contracts\Validation\ValidationRule, Illuminate\Foundation\Http\FormRequest, Illuminate\Validation\Rule, Illuminate\Validation\Rules\Password (+2 more)
 
 ### Community 29 - "bootstrap/app.php"
-Cohesion: 0.11
-Nodes (14): DashboardController, HomeController, HandleAppearance, SetLocale, Closure, Illuminate\Foundation\Application, Illuminate\Foundation\Configuration\Exceptions, Illuminate\Foundation\Configuration\Middleware (+6 more)
+Cohesion: 0.13
+Nodes (11): HandleAppearance, SetLocale, Illuminate\Auth\Events\Verified, Illuminate\Foundation\Application, Illuminate\Foundation\Configuration\Exceptions, Illuminate\Foundation\Configuration\Middleware, Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets, Illuminate\Support\Facades\Event (+3 more)
 
 ### Community 30 - "composer.json"
 Cohesion: 0.17
@@ -284,16 +287,20 @@ Cohesion: 0.18
 Nodes (10): Aturan ketersediaan, Booking engine, Error handling, Expiry, Jangan, Masa tahan slot, Prinsip, Status (+2 more)
 
 ### Community 33 - "Laravel\Fortify\Features"
-Cohesion: 0.14
-Nodes (9): Illuminate\Auth\Events\Verified, Illuminate\Auth\Notifications\ResetPassword, Illuminate\Auth\Notifications\VerifyEmail, Illuminate\Foundation\Testing\TestCase, Illuminate\Support\Facades\Event, Illuminate\Support\Facades\Notification, Illuminate\Support\Facades\URL, Laravel\Fortify\Features (+1 more)
-
-### Community 34 - "PageSection"
-Cohesion: 0.14
-Nodes (6): PublicHomeData, PublicPageSectionResource, PageSection, MarkdownContent, PageSectionCache, Illuminate\Support\Facades\Cache
-
-### Community 35 - "devDependencies"
 Cohesion: 0.20
-Nodes (10): devDependencies, concurrently, @laravel/vite-plugin-wayfinder, @tailwindcss/vite, @types/node, typescript, vite, vite-plus (+2 more)
+Nodes (6): Illuminate\Auth\Notifications\ResetPassword, Illuminate\Auth\Notifications\VerifyEmail, Illuminate\Foundation\Testing\TestCase, Illuminate\Support\Facades\Notification, Laravel\Fortify\Features, TestCase
+
+### Community 34 - "Illuminate\Support\Str"
+Cohesion: 0.20
+Nodes (3): MarkdownContent, Illuminate\Support\Str, Pdo\Mysql
+
+### Community 35 - "RevenueOverview.php"
+Cohesion: 0.21
+Nodes (5): BookingOperations, RevenueOverview, Filament\Widgets\StatsOverviewWidget, Filament\Widgets\StatsOverviewWidget\Stat, Illuminate\Support\Number
+
+### Community 36 - "Setting"
+Cohesion: 0.10
+Nodes (11): PublicSettingsResource, Faq, Setting, ContentCache, SettingFactory, ContentSeeder, DatabaseSeeder, Illuminate\Database\Console\Seeds\WithoutModelEvents (+3 more)
 
 ### Community 37 - "graphify reference: extra exports and benchmark"
 Cohesion: 0.22
@@ -304,40 +311,44 @@ Cohesion: 0.22
 Nodes (8): Animasi (motion-v), Arah desain, Checklist sebelum selesai, Gambar, Hero, Mobile first, Mode gelap, Visual first design
 
 ### Community 39 - "FaqResource"
-Cohesion: 0.17
-Nodes (5): FaqResource, UnitEnum, CreateFaq, EditFaq, ListFaqs
+Cohesion: 0.25
+Nodes (3): FaqResource, UnitEnum, CreateFaq
 
-### Community 40 - "NavUser.vue"
-Cohesion: 0.16
-Nodes (11): { isMobile, state }, page, user, { getInitials }, Props, showAvatar, Props, getInitial() (+3 more)
+### Community 40 - "@lucide/vue"
+Cohesion: 0.13
+Nodes (14): @lucide/vue, { isMobile, state }, page, user, { isMobile, state, toggleSidebar }, props, { getInitials }, Props (+6 more)
 
 ### Community 41 - "Xendit payments"
 Cohesion: 0.25
 Nodes (7): Alur, Konfigurasi, Pemasukan (laporan), Pembayaran masuk setelah booking `expired`, Test, Webhook, Xendit payments
 
-### Community 42 - "GalleryItemResource"
-Cohesion: 0.17
-Nodes (5): GalleryItemResource, UnitEnum, CreateGalleryItem, EditGalleryItem, ListGalleryItems
+### Community 42 - "BlockedDateResource"
+Cohesion: 0.25
+Nodes (3): BlockedDateResource, UnitEnum, CreateBlockedDate
 
-### Community 43 - "SidebarMenuSkeleton.vue"
-Cohesion: 0.29
-Nodes (4): props, width, props, SkeletonProps
+### Community 43 - "PageSection"
+Cohesion: 0.13
+Nodes (9): PageSection, Testimonial, MediaConversions, PageSectionSeeder, Spatie\Image\Enums\Fit, createFeaturedSection(), createTestimonialsSection(), localeKeys() (+1 more)
 
 ### Community 44 - "config"
 Cohesion: 0.29
 Nodes (7): pestphp/pest-plugin, php-http/discovery, config, allow-plugins, optimize-autoloader, preferred-install, sort-packages
 
 ### Community 45 - "Booking"
-Cohesion: 0.07
-Nodes (11): CancelBooking, ExpireBookings, Booking, Attribute, BookingNight, Attribute, CarbonImmutable, BookingNightFactory (+3 more)
+Cohesion: 0.12
+Nodes (3): CancelBooking, ExpireBookings, Booking
+
+### Community 46 - "AppHeader.vue"
+Cohesion: 0.18
+Nodes (7): auth, mainNavItems, page, Props, { whenCurrentUrl }, Props, page
 
 ### Community 47 - "global.d.ts"
 Cohesion: 0.19
 Nodes (12): Auth, User, ComponentCustomProperties, GlobalDirectives, ImportMeta, ImportMetaEnv, InertiaConfig, @inertiajs/core (+4 more)
 
-### Community 48 - "StayQueryRequest"
-Cohesion: 0.05
-Nodes (28): CreateNewUser, ResetUserPassword, PasswordValidationRules, ProfileValidationRules, Controller, ProfileController, SecurityController, VillaBookingController (+20 more)
+### Community 48 - "FortifyServiceProvider.php"
+Cohesion: 0.14
+Nodes (10): CreateNewUser, ResetUserPassword, ProfileValidationRules, Illuminate\Cache\RateLimiting\Limit, Illuminate\Support\Facades\RateLimiter, Illuminate\Support\Facades\Validator, Laravel\Fortify\Contracts\CreatesNewUsers, Laravel\Fortify\Contracts\LoginResponse (+2 more)
 
 ### Community 49 - "Dua bahasa (id / en)"
 Cohesion: 0.33
@@ -364,16 +375,16 @@ Cohesion: 0.33
 Nodes (5): Admin (Filament), CMS section halaman, Frontend, Model data, Seeder
 
 ### Community 55 - "Filament\Schemas\Schema"
-Cohesion: 0.08
-Nodes (21): AddonForm, AmenityForm, FaqForm, GalleryItemForm, PropertyForm, TestimonialForm, UnitForm, MediaAltFields (+13 more)
+Cohesion: 0.06
+Nodes (28): Dashboard, UnitEnum, BlockedDateForm, BookingForm, FaqForm, GalleryItemForm, PropertyForm, RateRuleForm (+20 more)
 
-### Community 56 - "@lucide/vue"
-Cohesion: 0.07
-Nodes (21): @lucide/vue, delegatedProps, emits, forwarded, props, delegatedProps, emits, forwarded (+13 more)
+### Community 56 - "AmenitiesRelationManager.php"
+Cohesion: 0.22
+Nodes (5): AmenityForm, AmenitiesTable, AmenitiesRelationManager, Filament\Actions\AttachAction, Filament\Actions\DetachBulkAction
 
 ### Community 57 - "Filament\Resources\Pages\EditRecord"
-Cohesion: 0.11
-Nodes (11): EditAddon, EditBooking, CreateProperty, EditProperty, ListProperties, UnitEnum, PropertyResource, Filament\Actions\DeleteAction (+3 more)
+Cohesion: 0.08
+Nodes (16): EditAddon, EditAmenity, EditBlockedDate, EditBooking, EditFaq, EditGalleryItem, EditProperty, EditRateRule (+8 more)
 
 ### Community 58 - "psr-4"
 Cohesion: 0.40
@@ -392,16 +403,16 @@ Cohesion: 0.40
 Nodes (4): Aturan, Domain model villa, Harga, Tabel
 
 ### Community 62 - "Illuminate\Database\Eloquent\Model"
-Cohesion: 0.08
-Nodes (25): Addon, Amenity, BookingAddon, Faq, GalleryItem, Property, Setting, Testimonial (+17 more)
+Cohesion: 0.14
+Nodes (17): Amenity, BookingAddon, GalleryItem, UnitRoom, Illuminate\Database\Eloquent\Attributes\Fillable, Illuminate\Database\Eloquent\Attributes\Scope, Illuminate\Database\Eloquent\Casts\Attribute, Illuminate\Database\Eloquent\Factories\HasFactory (+9 more)
 
-### Community 63 - "RateRule"
-Cohesion: 0.16
-Nodes (5): RateDayType, RateRule, RateRuleFactory, VillaSeeder, Illuminate\Support\Carbon
+### Community 63 - "Addon"
+Cohesion: 0.12
+Nodes (8): AddonPricingBasis, RateDayType, Addon, RateRule, UnitCalendar, BookingAddonFactory, VillaSeeder, makePriceCalculatorUnit()
 
-### Community 64 - "types/index.ts"
-Cohesion: 0.22
-Nodes (7): Props, Props, Props, Props, { breadcrumbs = [] }, BreadcrumbItem, AppVariant
+### Community 64 - "sidebar/index.ts"
+Cohesion: 0.14
+Nodes (13): className, Props, Props, mainNavItems, Props, Props, { isCurrentUrl }, Props (+5 more)
 
 ### Community 65 - "graphify reference: add a URL and watch a folder"
 Cohesion: 0.50
@@ -415,149 +426,153 @@ Nodes (3): For git commit hook, For native CLAUDE.md integration, graphify refer
 Cohesion: 0.50
 Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphify reference: incremental update and cluster-only
 
-### Community 68 - "ContentCache"
-Cohesion: 0.22
-Nodes (4): ContentCache, ContentCacheObserver, DatabaseSeeder, Illuminate\Database\Console\Seeds\WithoutModelEvents
+### Community 68 - "AppServiceProvider.php"
+Cohesion: 0.27
+Nodes (4): ContentCacheObserver, Filament\Support\Facades\FilamentTimezone, Illuminate\Support\Facades\Date, Illuminate\Support\Facades\Gate
 
-### Community 69 - "BookingOperationsReport"
-Cohesion: 0.16
-Nodes (6): BookingOperations, RevenueOverview, BookingOperationsReport, Filament\Widgets\StatsOverviewWidget, Filament\Widgets\StatsOverviewWidget\Stat, Illuminate\Support\Number
+### Community 69 - "Filament\Resources\Pages\CreateRecord"
+Cohesion: 0.09
+Nodes (11): CreateAddon, CreateAmenity, CreateBooking, GalleryItemResource, UnitEnum, CreateGalleryItem, CreateTestimonial, UnitEnum (+3 more)
 
 ### Community 70 - "SettingResource"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (6): CreateSetting, EditSetting, ListSettings, SettingForm, UnitEnum, SettingResource
 
-### Community 71 - "FortifyServiceProvider.php"
-Cohesion: 0.21
-Nodes (6): FortifyServiceProvider, Illuminate\Cache\RateLimiting\Limit, Illuminate\Support\Facades\RateLimiter, Illuminate\Support\ServiceProvider, Laravel\Fortify\Contracts\LoginResponse, Laravel\Fortify\Fortify
+### Community 71 - "Sonner.vue"
+Cohesion: 0.25
+Nodes (6): vue-sonner, props, initializeFlashToast(), Appearance, FlashToast, ResolvedAppearance
 
-### Community 72 - "Welcome.vue"
-Cohesion: 0.06
-Nodes (38): motion-v, description, image, locale, page, props, site, title (+30 more)
+### Community 72 - "AppImage.vue"
+Cohesion: 0.20
+Nodes (10): alt, locale, page, props, srcset, locale, locale, localeFrom() (+2 more)
 
-### Community 77 - "Filament\Resources\Pages\CreateRecord"
-Cohesion: 0.15
-Nodes (8): CreateBooking, CreateUnit, EditUnit, ListUnits, UnitEnum, UnitResource, Filament\Resources\Pages\CreateRecord, Illuminate\Database\Eloquent\SoftDeletingScope
+### Community 77 - "dropdown-menu/index.ts"
+Cohesion: 0.11
+Nodes (12): emits, forwarded, props, props, emits, forwarded, props, emits (+4 more)
 
-### Community 78 - "DashboardPeriod"
-Cohesion: 0.08
-Nodes (10): RecentPayments, RevenueBySource, RevenueByUnit, RevenueChart, DashboardPeriod, self, RevenueReport, Filament\Facades\Filament (+2 more)
+### Community 78 - "AdminAccessTest.php"
+Cohesion: 0.09
+Nodes (10): RecentPayments, RevenueBySource, RevenueByUnit, RevenueChart, HandleInertiaRequests, Filament\Facades\Filament, Filament\Widgets\ChartWidget, Filament\Widgets\Concerns\InteractsWithPageFilters (+2 more)
 
 ### Community 79 - "Illuminate\Http\Request"
 Cohesion: 0.15
-Nodes (10): PublicSettingsResource, PublicSiteResource, PublicTestimonialResource, PublicUnitResource, PublicCanonical, PublicImageData, PublicTranslation, Illuminate\Database\Eloquent\Collection (+2 more)
+Nodes (11): PublicGalleryItemResource, PublicPageSectionResource, PublicSiteResource, PublicTestimonialResource, PublicUnitResource, PublicCanonical, PublicImageData, PublicTranslation (+3 more)
 
-### Community 82 - "Sidebar.vue"
+### Community 82 - "SidebarProvider.vue"
+Cohesion: 0.06
+Nodes (32): emits, forwarded, props, props, delegatedProps, props, props, props (+24 more)
+
+### Community 83 - "public.ts"
 Cohesion: 0.09
-Nodes (15): emits, forwarded, props, props, delegatedProps, props, props, props (+7 more)
+Nodes (23): vue-i18n, component, componentProps, props, registry, skip, cards, props (+15 more)
 
-### Community 83 - "Dashboard"
-Cohesion: 0.25
-Nodes (4): Dashboard, UnitEnum, Filament\Pages\Dashboard, Filament\Pages\Dashboard\Concerns\HasFiltersForm
-
-### Community 107 - "Filament\Resources\Resource"
-Cohesion: 0.14
-Nodes (6): BookingResource, UnitEnum, ListBookings, BookingForm, BookingsTable, Filament\Resources\Resource
+### Community 107 - "SheetContent.vue"
+Cohesion: 0.22
+Nodes (7): delegatedProps, emits, forwarded, props, SheetContentProps, delegatedProps, props
 
 ### Community 108 - "PageSectionResource"
-Cohesion: 0.11
-Nodes (8): CreatePageSection, EditPageSection, ListPageSections, PageSectionResource, UnitEnum, PageSectionForm, Filament\Actions\Action, Filament\Notifications\Notification
+Cohesion: 0.12
+Nodes (7): CreatePageSection, EditPageSection, PageSectionResource, UnitEnum, PageSectionForm, Filament\Actions\Action, Filament\Notifications\Notification
 
 ### Community 109 - "PublicSeoTest.php"
-Cohesion: 0.16
+Cohesion: 0.15
 Nodes (10): Illuminate\Support\Facades\Http, Illuminate\Support\Facades\Storage, Illuminate\Support\Facades\Vite, Inertia\Ssr\BundleDetector, Inertia\Ssr\SsrErrorType, Inertia\Ssr\SsrRenderFailed, Mockery\MockInterface, Spatie\MediaLibrary\MediaCollections\Models\Media (+2 more)
 
-### Community 110 - "AdminAccessTest.php"
-Cohesion: 0.27
-Nodes (5): UpcomingBookings, HandleInertiaRequests, Filament\Widgets\TableWidget, Inertia\Middleware, inertiaAssetVersion()
+### Community 124 - "BackedEnum"
+Cohesion: 0.13
+Nodes (9): AddonResource, UnitEnum, AddonForm, AmenityResource, UnitEnum, BackedEnum, Filament\Resources\Resource, Filament\Support\Icons\Heroicon (+1 more)
 
-### Community 124 - "AddonResource"
-Cohesion: 0.19
-Nodes (5): AddonResource, UnitEnum, CreateAddon, ListAddons, Filament\Support\Icons\Heroicon
+### Community 125 - "BookingStatus"
+Cohesion: 0.13
+Nodes (7): BookingStatus, PaymentStatus, PaymentType, DemoBookingSeeder, Illuminate\Database\Eloquent\Casts\Json, Illuminate\Foundation\Testing\RefreshDatabase, Illuminate\Support\Facades\DB
 
-### Community 128 - "ManageContent.php"
-Cohesion: 0.16
-Nodes (6): ManageContent, Filament\Pages\Page, Filament\Panel, Filament\Support\Components\Attributes\Unexposed, Filament\Tables\Concerns\InteractsWithTable, Filament\Tables\Contracts\HasTable
+### Community 128 - "StayQueryRequest"
+Cohesion: 0.24
+Nodes (4): PriceCalculator, VillaBookingController, StayQueryRequest, Illuminate\Http\JsonResponse
 
-### Community 129 - "BlockedDate"
-Cohesion: 0.08
-Nodes (15): ClearDemoBookingData, ExpireBookingsCommand, PaymentProvider, PaymentStatus, PaymentType, BlockedDate, Payment, Carbon\CarbonImmutable (+7 more)
+### Community 129 - "Illuminate\Database\Eloquent\Builder"
+Cohesion: 0.12
+Nodes (7): ClearDemoBookingData, ExpireBookingsCommand, Payment, Illuminate\Console\Attributes\Description, Illuminate\Console\Attributes\Signature, Illuminate\Console\Command, Illuminate\Database\Eloquent\Builder
 
 ### Community 130 - "RateRuleResource"
-Cohesion: 0.13
-Nodes (6): CreateRateRule, EditRateRule, ListRateRules, UnitEnum, RateRuleResource, RateRuleForm
+Cohesion: 0.22
+Nodes (3): CreateRateRule, UnitEnum, RateRuleResource
 
-### Community 131 - "optionalDependencies"
-Cohesion: 0.25
-Nodes (8): optionalDependencies, @laravel/multiplex, lightningcss-linux-x64-gnu, lightningcss-win32-x64-msvc, @rollup/rollup-linux-x64-gnu, @rollup/rollup-win32-x64-msvc, @tailwindcss/oxide-linux-x64-gnu, @tailwindcss/oxide-win32-x64-msvc
+### Community 131 - "HeroSection.vue"
+Cohesion: 0.33
+Nodes (5): page, props, site, subtitle, title
+
+### Community 132 - "Illuminate\Database\Eloquent\Factories\Factory"
+Cohesion: 0.08
+Nodes (13): PaymentProvider, AddonFactory, AmenityFactory, BookingFactory, BookingNightFactory, FaqFactory, GalleryItemFactory, PageSectionFactory (+5 more)
+
+### Community 133 - "app.ts"
+Cohesion: 0.16
+Nodes (7): i18n, initialLocale, reveal, ClassList, directive, DirectiveHooks, FakeWindow
 
 ### Community 134 - "PageSectionType"
-Cohesion: 0.17
-Nodes (3): PageSectionType, PageSectionsTable, SectionRegistry
+Cohesion: 0.13
+Nodes (4): PublicHomeData, PageSectionType, PageSectionCache, SectionRegistry
 
-### Community 135 - "Alert.vue"
-Cohesion: 0.25
-Nodes (5): Props, uniqueErrors, props, props, AlertVariants
+### Community 135 - "Badge.vue"
+Cohesion: 0.13
+Nodes (10): class-variance-authority, Props, uniqueErrors, props, props, props, AlertVariants, delegatedProps (+2 more)
 
-### Community 136 - "Filament\Resources\Pages\ListRecords"
-Cohesion: 0.17
-Nodes (6): AmenityResource, UnitEnum, CreateAmenity, EditAmenity, ListAmenities, Filament\Resources\Pages\ListRecords
+### Community 136 - "DropdownMenuRadioItem.vue"
+Cohesion: 0.40
+Nodes (4): delegatedProps, emits, forwarded, props
 
-### Community 138 - "Unit"
-Cohesion: 0.09
-Nodes (16): Unit, BookingFactory, Illuminate\Database\Eloquent\Relations\HasMany, Illuminate\Database\Eloquent\SoftDeletes, PHPUnit\Framework\Assert, RuntimeException, attemptBooking(), concurrencyPayload() (+8 more)
+### Community 138 - "Pest.php"
+Cohesion: 0.14
+Nodes (20): Closure, Illuminate\Foundation\Inspiring, Illuminate\Support\Facades\Artisan, Illuminate\Support\Facades\Schedule, PHPUnit\Framework\Assert, RuntimeException, attemptBooking(), concurrencyPayload() (+12 more)
 
-### Community 141 - "UserRole"
+### Community 139 - "PublicLayout.vue"
+Cohesion: 0.13
+Nodes (15): closeSheetAnchor(), ctaHref, followAnchor(), homeUrl, isTop, menuOpen, navigation, overlapsHero (+7 more)
+
+### Community 140 - "Carbon\CarbonInterface"
+Cohesion: 0.33
+Nodes (3): AvailabilityQuery, Carbon\CarbonInterface, Illuminate\Database\Query\Builder
+
+### Community 147 - "Filament\Resources\Pages\ListRecords"
+Cohesion: 0.07
+Nodes (15): ListAddons, ListAmenities, ListBlockedDates, BookingResource, UnitEnum, ListBookings, ListFaqs, ListGalleryItems (+7 more)
+
+### Community 148 - "CarbonImmutable"
 Cohesion: 0.18
-Nodes (5): UserRole, AdminSeeder, PageSectionSeeder, Illuminate\Database\Seeder, Illuminate\Support\Facades\Hash
+Nodes (5): Attribute, Attribute, self, CarbonImmutable, Illuminate\Contracts\Validation\Validator
 
-### Community 144 - "lib/utils.ts"
-Cohesion: 0.06
-Nodes (26): Props, props, props, props, props, props, props, props (+18 more)
+### Community 154 - "Welcome.vue"
+Cohesion: 0.20
+Nodes (10): visibleHomeSections(), ctaHref, hero, heroPreload, heroSubtitle, heroTitle, page, props (+2 more)
 
-### Community 146 - "BackedEnum"
-Cohesion: 0.17
-Nodes (6): CreateTestimonial, EditTestimonial, ListTestimonials, UnitEnum, TestimonialResource, BackedEnum
-
-### Community 147 - "BlockedDateResource"
-Cohesion: 0.15
-Nodes (6): BlockedDateResource, UnitEnum, CreateBlockedDate, EditBlockedDate, ListBlockedDates, BlockedDateForm
-
-### Community 148 - "scripts"
+### Community 156 - "PropertyResource"
 Cohesion: 0.25
-Nodes (8): scripts, build, build:ssr, check, check:fix, dev, test:js, types:check
+Nodes (3): CreateProperty, UnitEnum, PropertyResource
 
-### Community 149 - "Illuminate\Support\Facades\Schema"
-Cohesion: 0.29
-Nodes (3): Illuminate\Database\Eloquent\Casts\Json, Illuminate\Foundation\Testing\RefreshDatabase, Illuminate\Support\Facades\Schema
-
-### Community 153 - "console.php"
-Cohesion: 0.50
-Nodes (3): Illuminate\Foundation\Inspiring, Illuminate\Support\Facades\Artisan, Illuminate\Support\Facades\Schedule
-
-### Community 155 - "User.php"
-Cohesion: 0.24
-Nodes (6): UserFactory, Filament\Models\Contracts\FilamentUser, Illuminate\Database\Eloquent\Attributes\Hidden, Illuminate\Foundation\Auth\User, Illuminate\Notifications\Notifiable, static
+### Community 160 - "AppHead.vue"
+Cohesion: 0.25
+Nodes (7): description, image, locale, page, props, site, title
 
 ## Knowledge Gaps
-- **560 isolated node(s):** `$schema`, `plugin`, `$schema`, `style`, `config` (+555 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 902 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **593 isolated node(s):** `$schema`, `plugin`, `$schema`, `style`, `config` (+588 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 945 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Unit` connect `Unit` to `BlockedDate`, `PageSection`, `User`, `PageSectionResource`, `Booking`, `Filament\Resources\Pages\CreateRecord`, `DashboardPeriod`, `StayQueryRequest`, `Illuminate\Http\Request`, `UserRole`, `Illuminate\Database\Eloquent\Factories\Factory`, `PublicSeoTest.php`, `BookingsTable.php`, `Illuminate\Database\Eloquent\Model`, `RateRule`?**
-  _High betweenness centrality (0.078) - this node is a cross-community bridge._
-- **Why does `User` connect `User` to `ManageContent.php`, `Laravel\Fortify\Features`, `BookingOperationsReport`, `FortifyServiceProvider.php`, `AdminPanelProvider.php`, `UserRole`, `AdminAccessTest.php`, `DashboardPeriod`, `StayQueryRequest`, `PublicSeoTest.php`, `Booking`, `BookingsTable.php`, `User.php`, `bootstrap/app.php`, `Illuminate\Database\Eloquent\Model`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
-- **Why does `Booking` connect `Booking` to `BlockedDate`, `User`, `BookingOperationsReport`, `Unit`, `Filament\Resources\Resource`, `AdminAccessTest.php`, `Illuminate\Database\Eloquent\Factories\Factory`, `BookingsTable.php`, `Illuminate\Database\Eloquent\Model`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+- **Why does `Unit` connect `Unit` to `StayQueryRequest`, `Illuminate\Database\Eloquent\Builder`, `DashboardPeriod`, `User`, `Illuminate\Database\Eloquent\Factories\Factory`, `PageSectionType`, `Filament\Tables\Table`, `Pest.php`, `BookingNight`, `Carbon\CarbonInterface`, `Property`, `CarbonImmutable`, `CreateBooking`, `BlockedDate`, `PasswordValidationRules`, `PageSection`, `Booking`, `Filament\Schemas\Schema`, `Illuminate\Database\Eloquent\Model`, `Addon`, `AppServiceProvider.php`, `AdminAccessTest.php`, `Illuminate\Http\Request`, `PublicSeoTest.php`, `BackedEnum`, `BookingStatus`?**
+  _High betweenness centrality (0.058) - this node is a cross-community bridge._
+- **Why does `vue` connect `vue` to `@inertiajs/vue3`, `HeroSection.vue`, `DialogContent.vue`, `app.ts`, `useAppearance.ts`, `Badge.vue`, `reka-ui`, `DropdownMenuRadioItem.vue`, `NavigationMenu.vue`, `SidebarMenuButton.vue`, `PublicLayout.vue`, `PublicLayout.test.ts`, `package.json`, `LanguageSwitcher.vue`, `Layout.vue`, `@vueuse/core`, `Welcome.vue`, `AppHead.vue`, `@lucide/vue`, `AppHeader.vue`, `global.d.ts`, `sidebar/index.ts`, `AppImage.vue`, `SidebarProvider.vue`, `public.ts`, `SheetContent.vue`?**
+  _High betweenness centrality (0.052) - this node is a cross-community bridge._
+- **Why does `User` connect `User` to `ProfileController.php`, `Laravel\Fortify\Features`, `RevenueOverview.php`, `AppServiceProvider.php`, `BookingNight`, `AdminPanelProvider.php`, `PublicSeoTest.php`, `AdminAccessTest.php`, `FortifyServiceProvider.php`, `UpcomingBookings.php`, `Filament\Schemas\Schema`, `BlockedDate`, `PasswordValidationRules`, `bootstrap/app.php`, `Illuminate\Database\Eloquent\Model`?**
+  _High betweenness centrality (0.041) - this node is a cross-community bridge._
 - **What connects `$schema`, `plugin`, `$schema` to the rest of the system?**
-  _560 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _593 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `ProfileController.php` be split into smaller, more focused modules?**
+  _Cohesion score 0.11904761904761904 - nodes in this community are weakly interconnected._
+- **Should `DashboardPeriod` be split into smaller, more focused modules?**
+  _Cohesion score 0.14333333333333334 - nodes in this community are weakly interconnected._
 - **Should `User` be split into smaller, more focused modules?**
-  _Cohesion score 0.08677098150782361 - nodes in this community are weakly interconnected._
-- **Should `DialogContent.vue` be split into smaller, more focused modules?**
-  _Cohesion score 0.06060606060606061 - nodes in this community are weakly interconnected._
-- **Should `What You Must Do When Invoked` be split into smaller, more focused modules?**
-  _Cohesion score 0.08 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07777777777777778 - nodes in this community are weakly interconnected._

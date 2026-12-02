@@ -59,6 +59,7 @@ final class SectionRegistry
             PageSectionType::Cards => [
                 'title' => ['key' => 'title', 'label' => __('admin.section.title'), 'control' => 'text'],
                 'subtitle' => ['key' => 'subtitle', 'label' => __('admin.section.subtitle'), 'control' => 'textarea'],
+                ...self::cardContentFields(),
             ],
             PageSectionType::Gallery => [
                 'title' => ['key' => 'title', 'label' => __('admin.section.title'), 'control' => 'text'],
@@ -93,7 +94,10 @@ final class SectionRegistry
             PageSectionType::ImageText => [
                 'image_position' => ['key' => 'image_position', 'label' => __('admin.section.image_position'), 'control' => 'text'],
             ],
-            PageSectionType::Cards, PageSectionType::Gallery, PageSectionType::FaqList => [
+            PageSectionType::Cards => [
+                ...self::cardTargetFields(),
+            ],
+            PageSectionType::Gallery, PageSectionType::FaqList => [
                 'limit' => ['key' => 'limit', 'label' => __('admin.section.limit'), 'control' => 'numeric'],
             ],
             PageSectionType::Testimonials, PageSectionType::FeaturedVillas => [
@@ -112,6 +116,48 @@ final class SectionRegistry
         };
 
         return $fields;
+    }
+
+    /**
+     * @return array<string, array{key: string, label: string, control: string}>
+     */
+    private static function cardContentFields(): array
+    {
+        $fields = [];
+
+        foreach (range(1, 4) as $number) {
+            foreach (['title' => 'text', 'body' => 'textarea'] as $field => $control) {
+                $key = "card_{$number}_{$field}";
+                $fields[$key] = [
+                    'key' => $key,
+                    'label' => __("admin.section.card_{$field}", ['number' => $number]),
+                    'control' => $control,
+                ];
+            }
+        }
+
+        return $fields;
+    }
+
+    /**
+     * @return array<string, array{key: string, label: string, control: string, options: array<string, string>}>
+     */
+    private static function cardTargetFields(): array
+    {
+        return collect([2, 4])
+            ->mapWithKeys(function (int $number): array {
+                $options = $number === 2
+                    ? ['story' => __('admin.pages.about'), 'gallery' => __('admin.pages.gallery')]
+                    : ['gallery' => __('admin.pages.gallery'), 'story' => __('admin.pages.about')];
+
+                return ["card_{$number}_target" => [
+                    'key' => "card_{$number}_target",
+                    'label' => __('admin.section.card_target', ['number' => $number]),
+                    'control' => 'select',
+                    'options' => $options,
+                ]];
+            })
+            ->all();
     }
 
     /**
@@ -139,7 +185,7 @@ final class SectionRegistry
             ->mapWithKeys(fn (array $field): array => [
                 $field['key'] => match ($field['control']) {
                     'numeric' => 0,
-                    'select' => 'featured',
+                    'select' => array_key_first($field['options'] ?? []) ?? '',
                     default => '',
                 },
             ])

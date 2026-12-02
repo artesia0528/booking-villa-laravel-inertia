@@ -133,7 +133,19 @@
         "facebook": "Facebook",
         "tiktok": "TikTok",
         "discover": "Jelajahi",
-        "rating": "{rating} dari 5"
+        "book_now": "Pesan",
+        "rating_label": "Dinilai {rating} dari 5",
+        "open_menu": "Buka menu",
+        "nav": {
+            "villas": "Villa",
+            "experience": "Pengalaman",
+            "gallery": "Galeri",
+            "story": "Cerita Kami"
+        },
+        "section_links": {
+            "gallery": "Lihat galeri",
+            "story": "Cerita kami"
+        }
     },
     "dashboard": {
         "placeholder_title": "Dasbor siap dikembangkan",

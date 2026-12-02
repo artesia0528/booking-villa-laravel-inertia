@@ -2,12 +2,23 @@
 
 use App\Models\Booking;
 use App\Models\Payment;
+use App\Models\Property;
+use App\Models\Unit;
 use App\Support\DashboardPeriod;
 use App\Support\RevenueReport;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 
-function usePostgresPaidAtDatabase(): string
+/**
+ * Wraps the test body in an outer transaction so factory rows are rolled
+ * back instead of leaking into the shared PostgreSQL test database.
+ * The wrapping transaction also holds afterCommit callbacks (media file
+ * moves, mail, etc.) until rollback — irrelevant here, as this test does
+ * not depend on them firing.
+ *
+ * @return array{string, array{properties: int, units: int}}
+ */
+function usePostgresPaidAtDatabase(): array
 {
     if (getenv('RUN_PGSQL_TESTS') !== '1') {
         test()->markTestSkipped('PostgreSQL timezone tests are opt-in.');
@@ -15,17 +26,22 @@ function usePostgresPaidAtDatabase(): string
 
     $originalConnection = (string) config('database.default');
 
-    config()->set('database.connections.pgsql.database', env('DB_PGSQL_DATABASE', 'villa'));
-    DB::purge('pgsql');
     requireConcurrencyDatabase();
 
     config()->set('database.default', 'pgsql');
 
-    return $originalConnection;
+    $initial = [
+        'properties' => Property::count(),
+        'units' => Unit::count(),
+    ];
+
+    DB::beginTransaction();
+
+    return [$originalConnection, $initial];
 }
 
 test('stores WIB instants in UTC and keeps all 2 December boundaries in the local day', function () {
-    $originalConnection = usePostgresPaidAtDatabase();
+    [$originalConnection, $initial] = usePostgresPaidAtDatabase();
 
     $this->travelTo('2026-12-02 12:00:00');
 
@@ -105,14 +121,19 @@ test('stores WIB instants in UTC and keeps all 2 December boundaries in the loca
             'values' => [90_000, 210_000, 95_000],
         ]);
     } finally {
-        DB::connection('pgsql')->table('payments')->whereIn('id', collect($payments)->pluck('id')->all())->delete();
-        DB::connection('pgsql')->table('bookings')->where('id', $booking->id)->delete();
+        if (DB::transactionLevel() > 0) {
+            DB::rollBack();
+        }
+
         config()->set('database.default', $originalConnection);
+
+        expect(DB::connection('pgsql')->table('properties')->count())->toBe($initial['properties'])
+            ->and(DB::connection('pgsql')->table('units')->count())->toBe($initial['units']);
     }
 })->group('pgsql');
 
 test('stores the factory now() value in UTC using real application config', function () {
-    $originalConnection = usePostgresPaidAtDatabase();
+    [$originalConnection, $initial] = usePostgresPaidAtDatabase();
 
     expect(config('app.timezone'))->toBe('UTC')
         ->and(config('booking.timezone'))->toBe('Asia/Jakarta');
@@ -136,8 +157,13 @@ test('stores the factory now() value in UTC using real application config', func
 
         expect($raw)->toBe('2026-12-02 00:30:00');
     } finally {
-        DB::connection('pgsql')->table('payments')->where('booking_id', $booking->id)->delete();
-        DB::connection('pgsql')->table('bookings')->where('id', $booking->id)->delete();
+        if (DB::transactionLevel() > 0) {
+            DB::rollBack();
+        }
+
         config()->set('database.default', $originalConnection);
+
+        expect(DB::connection('pgsql')->table('properties')->count())->toBe($initial['properties'])
+            ->and(DB::connection('pgsql')->table('units')->count())->toBe($initial['units']);
     }
 })->group('pgsql');

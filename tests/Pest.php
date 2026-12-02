@@ -73,6 +73,66 @@ function bookingData(Unit $unit, array $overrides = []): array
     ], $overrides);
 }
 
+function concurrencyDatabaseName(): string
+{
+    return getenv('DB_PGSQL_DATABASE') ?: '';
+}
+
+/**
+ * Reads DB_DATABASE from the .env file (not the process environment), because
+ * phpunit.xml overrides the process value with an in-memory sqlite database.
+ *
+ * @return array<string, string|null>
+ */
+function workEnvironmentFromDotenv(): array
+{
+    return Dotenv\Dotenv::createArrayBacked(base_path())->safeLoad();
+}
+
+function workDatabaseNameFromDotenv(): string
+{
+    return (string) (workEnvironmentFromDotenv()['DB_DATABASE'] ?? '');
+}
+
+/**
+ * Throws when the database name is unsafe for destructive test migrations
+ * (migrate:fresh). Never touches the database.
+ */
+function guardConcurrencyDatabaseName(string $name, string $workDatabase): void
+{
+    if ($name === '') {
+        throw new RuntimeException(
+            'DB_PGSQL_DATABASE is not set. Set it to a dedicated PostgreSQL test database, e.g. villa_test.',
+        );
+    }
+
+    if (preg_match('/(^|_)(test|concurrency)($|_)/i', $name) !== 1) {
+        throw new RuntimeException(sprintf(
+            'Refusing to run destructive tests against database [%s]: its name must contain "test" or "concurrency" as a whole segment.',
+            $name,
+        ));
+    }
+
+    if ($name === $workDatabase) {
+        throw new RuntimeException(sprintf(
+            'Refusing to run destructive tests against database [%s]: it matches the application\'s working database from .env.',
+            $name,
+        ));
+    }
+}
+
+function guardConcurrencyDatabaseHost(): void
+{
+    $host = (string) config('database.connections.pgsql.host');
+
+    if (! in_array($host, ['127.0.0.1', '::1', 'localhost'], true)) {
+        throw new RuntimeException(sprintf(
+            'Refusing to run destructive tests against PostgreSQL host [%s]: only local hosts are allowed.',
+            $host,
+        ));
+    }
+}
+
 function concurrencyDatabaseAvailable(): bool
 {
     try {
@@ -94,15 +154,33 @@ function refreshConcurrencyDatabase(): void
 
 function requireConcurrencyDatabase(): void
 {
-    if (concurrencyDatabaseAvailable()) {
-        refreshConcurrencyDatabase();
+    $name = concurrencyDatabaseName();
+    $isRequired = getenv('REQUIRE_CONCURRENCY_TESTS') === '1';
 
-        return;
+    if ($name === '') {
+        if ($isRequired) {
+            throw new RuntimeException('DB_PGSQL_DATABASE must be set to run the PostgreSQL destructive tests.');
+        }
+
+        Assert::markTestSkipped('DB_PGSQL_DATABASE is not set; skipping destructive PostgreSQL tests.');
     }
 
-    if (getenv('REQUIRE_CONCURRENCY_TESTS') === '1') {
-        throw new RuntimeException('PostgreSQL concurrency database is unavailable.');
+    guardConcurrencyDatabaseName($name, workDatabaseNameFromDotenv());
+
+    config()->set('database.connections.pgsql.database', $name);
+    DB::purge('pgsql');
+
+    guardConcurrencyDatabaseHost();
+
+    if (! concurrencyDatabaseAvailable()) {
+        if ($isRequired) {
+            throw new RuntimeException(sprintf('PostgreSQL test database [%s] is unavailable.', $name));
+        }
+
+        Assert::markTestSkipped(sprintf('PostgreSQL test database [%s] is unavailable.', $name));
     }
 
-    Assert::markTestSkipped('PostgreSQL concurrency database is unavailable.');
+    guardConcurrencyDatabaseName((string) DB::connection('pgsql')->getDatabaseName(), workDatabaseNameFromDotenv());
+
+    refreshConcurrencyDatabase();
 }

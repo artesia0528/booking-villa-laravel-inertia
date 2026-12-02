@@ -51,10 +51,10 @@ test('seeded villa and content data is complete and bilingual', function () {
         ->and(UnitCalendar::count())->toBe(3)
         ->and(GalleryItem::count())->toBe(3)
         ->and(Setting::count())->toBe(7)
-        ->and(PageSection::count())->toBe(11)
+        ->and(PageSection::count())->toBe(15)
         ->and(Testimonial::count())->toBe(2)
         ->and(Faq::count())->toBe(3)
-        ->and(Media::count())->toBe(9)
+        ->and(Media::count())->toBe(11)
         ->and(BlockedDate::count())->toBe(0);
 
     $villa = Unit::where('slug', 'villa-pantai')->firstOrFail();

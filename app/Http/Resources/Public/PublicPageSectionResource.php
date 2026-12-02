@@ -9,8 +9,10 @@ use App\Models\PageSection;
 use App\Support\MarkdownContent;
 use App\Support\PublicImageData;
 use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Attributes\PreserveKeys;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+#[PreserveKeys]
 final class PublicPageSectionResource extends JsonResource
 {
     /**
@@ -42,7 +44,7 @@ final class PublicPageSectionResource extends JsonResource
             'settings' => $section->settings ?? [],
             'image' => PublicImageData::make(
                 $section,
-                'background',
+                $section->type === PageSectionType::ImageText ? 'images' : 'background',
                 $content['title'] ?? '',
                 $section->type === PageSectionType::Hero,
             ),

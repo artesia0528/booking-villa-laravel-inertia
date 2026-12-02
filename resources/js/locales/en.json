@@ -133,7 +133,19 @@
         "facebook": "Facebook",
         "tiktok": "TikTok",
         "discover": "Explore",
-        "rating": "{rating} out of 5"
+        "book_now": "Book now",
+        "rating_label": "Rated {rating} out of 5",
+        "open_menu": "Open menu",
+        "nav": {
+            "villas": "Villas",
+            "experience": "Experience",
+            "gallery": "Gallery",
+            "story": "Our story"
+        },
+        "section_links": {
+            "gallery": "View gallery",
+            "story": "Our story"
+        }
     },
     "dashboard": {
         "placeholder_title": "Dashboard is ready for the next phase",

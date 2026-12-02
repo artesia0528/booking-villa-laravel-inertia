@@ -7,6 +7,7 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { initializeFlashToast } from '@/lib/flashToast';
+import { reveal } from '@/directives/reveal';
 import { localeFrom } from '@/lib/locale';
 import type { PublicSite } from '@/types/public';
 import PublicLayout from '@/layouts/PublicLayout.vue';
@@ -64,6 +65,7 @@ void createInertiaApp({
         }
 
         app.use(i18n);
+        app.directive('reveal', reveal);
         app.directive('focus', {
             mounted: (el: HTMLElement, shouldFocus) => {
                 if (shouldFocus.value !== false) {

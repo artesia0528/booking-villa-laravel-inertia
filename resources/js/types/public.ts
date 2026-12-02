@@ -33,6 +33,10 @@ export type PublicTestimonial = {
     photo: PublicImage;
 };
 
+export type PublicGalleryImage = {
+    image: PublicImage;
+};
+
 export type PublicSite = {
     name: string;
     tagline: string;
@@ -49,4 +53,10 @@ export type PublicSettings = {
     instagram_url: string;
     facebook_url: string;
     tiktok_url: string;
+};
+
+export type PublicNavigation = {
+    pages: { key: string; href: string }[];
+    anchors: { villas: boolean };
+    cta_href: string | null;
 };
