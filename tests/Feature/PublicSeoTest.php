@@ -74,11 +74,11 @@ test('home prefers the hero og conversion over a featured unit cover', function 
         'key' => 'hero',
         'type' => PageSectionType::Hero,
     ]);
-    $hero->addMediaFromString('hero')->usingFileName('hero.jpg')->toMediaCollection('background');
+    $hero->addMediaFromString(base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='))->usingFileName('hero.png')->toMediaCollection('background');
     $heroMedia = attachOgConversionForTest($hero, 'background');
 
     $unit = Unit::factory()->create(['is_active' => true, 'is_featured' => true]);
-    $unit->addMediaFromString('cover')->usingFileName('cover.jpg')->toMediaCollection('cover');
+    $unit->addMediaFromString(base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='))->usingFileName('cover.png')->toMediaCollection('cover');
     attachOgConversionForTest($unit, 'cover');
 
     $this->get(route('home', ['locale' => 'id']))
@@ -91,7 +91,7 @@ test('home prefers the hero og conversion over a featured unit cover', function 
 
 test('home falls back to the featured unit og conversion', function () {
     $unit = Unit::factory()->create(['is_active' => true, 'is_featured' => true]);
-    $unit->addMediaFromString('cover')->usingFileName('cover.jpg')->toMediaCollection('cover');
+    $unit->addMediaFromString(base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=='))->usingFileName('cover.png')->toMediaCollection('cover');
     $media = attachOgConversionForTest($unit, 'cover');
 
     $this->get(route('home', ['locale' => 'id']))

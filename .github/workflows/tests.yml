@@ -35,6 +35,7 @@ jobs:
       DB_PASSWORD: postgres
       DB_PGSQL_DATABASE: booking_villa_concurrency
       RUN_PGSQL_TESTS: '1'
+      REQUIRE_IMAGE_DRIVER: '1'
 
     steps:
       - name: Checkout code

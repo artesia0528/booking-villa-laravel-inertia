@@ -6,12 +6,18 @@ use Illuminate\Support\Facades\Storage;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 
 test('real media conversions produce webp widths and a 1200x630 og image', function () {
+    $required = getenv('REQUIRE_IMAGE_DRIVER') === '1';
+
     if (! extension_loaded('gd') && ! extension_loaded('imagick')) {
-        $this->markTestSkipped('Requires the GD or Imagick extension.');
+        $required
+            ? $this->fail('REQUIRE_IMAGE_DRIVER=1 but neither GD nor Imagick is loaded.')
+            : $this->markTestSkipped('Requires the GD or Imagick extension.');
     }
 
     if (extension_loaded('gd') && ! function_exists('imagewebp') && ! extension_loaded('imagick')) {
-        $this->markTestSkipped('Requires WebP support in GD or the Imagick extension.');
+        $required
+            ? $this->fail('REQUIRE_IMAGE_DRIVER=1 but GD has no WebP support.')
+            : $this->markTestSkipped('Requires WebP support in GD or the Imagick extension.');
     }
 
     $unit = Unit::factory()->create();
@@ -51,4 +57,6 @@ test('real media conversions produce webp widths and a 1200x630 og image', funct
     expect($og[2])->toBe(IMAGETYPE_JPEG)
         ->and((int) $og[0])->toBe(1200)
         ->and((int) $og[1])->toBe(630);
+
+    $media->delete();
 });
