@@ -4,6 +4,7 @@ use App\Enums\PageSectionType;
 use App\Models\PageSection;
 use App\Models\Unit;
 use App\Models\User;
+use App\Support\PublicImageData;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
@@ -55,7 +56,7 @@ test('home uses the static 1200 by 630 jpeg when no og conversion exists', funct
     $this->get(route('home', ['locale' => 'id']))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->where('og_image', asset('og-default.jpg'))
+            ->where('og_image', PublicImageData::url('og-default.jpg'))
             ->etc()
         );
 
@@ -96,7 +97,7 @@ test('home falls back to the featured unit og conversion', function () {
     $this->get(route('home', ['locale' => 'id']))
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
-            ->where('og_image', url($media->getUrl('og')))
+            ->where('og_image', PublicImageData::url($media->getUrl('og')))
             ->etc()
         );
 });

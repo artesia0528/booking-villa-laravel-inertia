@@ -85,7 +85,7 @@ final class PublicHomeData
             ->orderBy('id')
             ->first();
 
-        return PublicImageData::og($unit, 'cover') ?: asset('og-default.jpg');
+        return PublicImageData::og($unit, 'cover') ?: PublicImageData::url('og-default.jpg');
     }
 
     private function limit(): int

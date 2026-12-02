@@ -62,7 +62,16 @@ final class PublicImageData
             return '';
         }
 
-        return url($media->getUrl('og'));
+        return self::url($media->getUrl('og'));
+    }
+
+    public static function url(string $path): string
+    {
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+
+        return rtrim((string) config('app.url'), '/').'/'.$path;
     }
 
     private static function alt(Media $media, string $locale, string $fallback): string

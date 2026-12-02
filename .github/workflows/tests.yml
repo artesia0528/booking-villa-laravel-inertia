@@ -33,6 +33,8 @@ jobs:
       DB_PORT: 5432
       DB_USERNAME: postgres
       DB_PASSWORD: postgres
+      DB_PGSQL_DATABASE: booking_villa_concurrency
+      RUN_PGSQL_TESTS: '1'
 
     steps:
       - name: Checkout code
@@ -44,7 +46,7 @@ jobs:
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
         with:
           php-version: '8.5'
-          extensions: pdo_pgsql
+          extensions: gd, pdo_pgsql
           tools: composer:v2
           coverage: none
 
