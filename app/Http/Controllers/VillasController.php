@@ -14,6 +14,7 @@ use App\Models\Unit;
 use App\Support\PublicImageData;
 use App\Support\PublicTranslation;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
@@ -97,10 +98,13 @@ final class VillasController extends Controller
         return Inertia::render('Villas/Show', [
             'villa' => PublicUnitDetailResource::make($unit)->resolve(),
             'navigation' => app(PublicHomeData::class)->navigation(),
+            'checkout_href' => Route::has('booking.checkout')
+                ? route('booking.checkout', ['locale' => $locale])
+                : null,
             'starting_price' => $starting,
             'starting_price_is_base' => $starting === $unit->base_price,
             'today' => $today,
-            'jsonld' => self::jsonLd($unit, $starting),
+            'jsonld' => self::jsonLd($unit),
             'og_image' => PublicImageData::og($unit, 'cover') ?: PublicImageData::url('og-default.jpg'),
             'gallery' => fn (): array => $unit->galleryItems
                 ->filter(fn ($item): bool => $item->is_active)
@@ -122,14 +126,14 @@ final class VillasController extends Controller
         ]);
     }
 
-    private static function jsonLd(Unit $unit, int $startingPrice): string
+    private static function jsonLd(Unit $unit): string
     {
         $locale = (string) app()->getLocale();
         $property = $unit->property;
         $type = match ($unit->type) {
             UnitType::Room => 'HotelRoom',
-            UnitType::Bungalow => 'Bungalow',
-            UnitType::Villa => 'Villa',
+            UnitType::Bungalow => 'House',
+            UnitType::Villa => 'Accommodation',
         };
 
         $data = array_filter([
@@ -138,6 +142,21 @@ final class VillasController extends Controller
             'name' => PublicTranslation::value($unit->getTranslations('name'), $locale),
             'description' => PublicTranslation::value($unit->getTranslations('summary'), $locale),
             'image' => PublicImageData::og($unit, 'cover') ?: null,
+            'accommodationCategory' => $unit->type === UnitType::Villa ? 'villa' : null,
+            'numberOfBedrooms' => $unit->bedrooms,
+            'numberOfBathroomsTotal' => $unit->bathrooms,
+            'occupancy' => [
+                '@type' => 'QuantitativeValue',
+                'maxValue' => $unit->max_guests,
+                'unitCode' => 'C62',
+            ],
+            'amenityFeature' => $unit->amenities->map(
+                fn ($amenity): array => [
+                    '@type' => 'LocationFeatureSpecification',
+                    'name' => PublicTranslation::value($amenity->getTranslations('name'), $locale),
+                    'value' => true,
+                ],
+            )->all() ?: null,
             'address' => $property === null ? null : array_filter([
                 '@type' => 'PostalAddress',
                 'streetAddress' => $property->address,
@@ -148,13 +167,6 @@ final class VillasController extends Controller
                 'latitude' => (float) $property->lat,
                 'longitude' => (float) $property->lng,
             ] : null,
-            'priceRange' => 'IDR '.$startingPrice,
-            'priceSpecification' => [
-                '@type' => 'UnitPriceSpecification',
-                'price' => $startingPrice,
-                'priceCurrency' => 'IDR',
-                'unitText' => 'night',
-            ],
         ]);
 
         return json_encode($data, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);

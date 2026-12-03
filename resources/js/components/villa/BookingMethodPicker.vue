@@ -15,6 +15,7 @@ const props = defineProps<{
     selection: StaySelection;
     guests: number;
     locale: string;
+    checkoutHref?: string;
     formatDates: (selection: StaySelection) => string | null;
 }>();
 
@@ -46,7 +47,10 @@ const whatsappHref = computed(() => {
 });
 
 const showWeb = computed(
-    () => webCheckoutEnabled.value && props.villa.allow_web_booking,
+    () =>
+        webCheckoutEnabled.value &&
+        props.villa.allow_web_booking &&
+        Boolean(props.checkoutHref),
 );
 </script>
 

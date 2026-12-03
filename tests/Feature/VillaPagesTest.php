@@ -1,13 +1,17 @@
 <?php
 
 use App\Actions\AvailabilityQuery;
+use App\Enums\BookingStatus;
 use App\Http\Controllers\VillasController;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Models\BlockedDate;
+use App\Models\Booking;
 use App\Models\GalleryItem;
 use App\Models\Unit;
 use App\Support\MediaConversions;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Inertia\Testing\AssertableInertia as Assert;
 
 function attachUnitMedia(Unit $unit): void
@@ -102,7 +106,7 @@ test('villas show serves the main content in the initial payload and defers only
             ->where('starting_price', 1_500_000)
             ->where('today', today((string) config('booking.timezone'))->toDateString())
             ->has('villa.cover')
-            ->where('jsonld', fn (string $jsonld): bool => str_contains($jsonld, '"@type":"Villa"'))
+            ->where('jsonld', fn (string $jsonld): bool => str_contains($jsonld, '"@type":"Accommodation"') && str_contains($jsonld, '"accommodationCategory":"villa"') && ! str_contains($jsonld, 'priceRange') && ! str_contains($jsonld, 'priceSpecification'))
         );
 })->with([
     ['id', 'Vila Pantai'],
@@ -293,3 +297,113 @@ test('filters never leave the bounds', function (array $input, array $expected) 
     'unknown type' => [['type' => 'castle'], []],
     'garbage guests' => [['guests' => 'lots'], []],
 ]);
+
+test('jsonld type follows the unit type and stays free of price properties', function () {
+    $units = collect([
+        Unit::factory()->create(['type' => 'villa', 'bedrooms' => 2, 'bathrooms' => 1, 'max_guests' => 6]),
+        Unit::factory()->create(['type' => 'room']),
+        Unit::factory()->create(['type' => 'bungalow']),
+    ]);
+
+    $expected = ['Accommodation', 'HotelRoom', 'House'];
+
+    $units->each(function (Unit $unit, int $index) use ($expected): void {
+        $this->get(route('villas.show', ['locale' => 'id', 'unit' => $unit->slug]))
+            ->assertOk()
+            ->assertInertia(fn (Assert $page) => $page
+                ->where('jsonld', fn (string $jsonld): bool => str_contains($jsonld, '"@type":"'.$expected[$index].'"')
+                    && ! str_contains($jsonld, 'priceRange')
+                    && ! str_contains($jsonld, 'priceSpecification'))
+            );
+
+        if ($index === 0) {
+            $this->get(route('villas.show', ['locale' => 'id', 'unit' => $unit->slug]))
+                ->assertInertia(fn (Assert $page) => $page
+                    ->where('jsonld', fn (string $jsonld): bool => str_contains($jsonld, '"accommodationCategory":"villa"')
+                        && str_contains($jsonld, '"numberOfBedrooms":2')
+                        && str_contains($jsonld, '"maxValue":6')
+                    )
+                );
+        }
+    });
+});
+
+test('the direct booking target stays null while no checkout route is registered', function () {
+    config(['booking.web_checkout_enabled' => true]);
+    $unit = Unit::factory()->create(['allow_web_booking' => true]);
+
+    $this->get(route('villas.show', ['locale' => 'id', 'unit' => $unit->slug]))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->where('checkout_href', null));
+});
+
+test('the direct booking target fills in once the checkout route is registered', function () {
+    config(['booking.web_checkout_enabled' => true]);
+    Route::get('/{locale}/checkout-test', fn () => response('checkout'))->name('booking.checkout');
+    Route::getRoutes()->refreshNameLookups();
+
+    $unit = Unit::factory()->create(['allow_web_booking' => true]);
+
+    $this->get(route('villas.show', ['locale' => 'id', 'unit' => $unit->slug]))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('checkout_href', url('/id/checkout-test'))
+        );
+});
+
+test('a quantity 2 unit marks a night unavailable only when every slot is taken', function () {
+    $unit = Unit::factory()->create(['quantity' => 2]);
+    attachUnitMedia($unit);
+
+    $timezone = (string) config('booking.timezone');
+    $checkIn = today($timezone)->addDay();
+    $checkOut = $checkIn->copy()->addDays(2);
+
+    // One booking occupies a single slot of two (nights as the engine writes them).
+    $first = Booking::factory()->create([
+        'unit_id' => $unit->id,
+        'check_in' => $checkIn->toDateString(),
+        'check_out' => $checkOut->toDateString(),
+        'status' => BookingStatus::Confirmed,
+        'paid_at' => now(),
+    ]);
+    DB::table('booking_nights')->insert([
+        ['booking_id' => $first->id, 'unit_id' => $unit->id, 'night' => $checkIn->toDateString(), 'slot' => 1],
+        ['booking_id' => $first->id, 'unit_id' => $unit->id, 'night' => $checkIn->copy()->addDay()->toDateString(), 'slot' => 1],
+    ]);
+
+    $version = (new HandleInertiaRequests(app()))->version(Request::create('/'));
+
+    $partial = $this->get(route('villas.show', ['locale' => 'id', 'unit' => $unit->slug]), [
+        'X-Inertia' => 'true',
+        'X-Inertia-Partial-Component' => 'Villas/Show',
+        'X-Inertia-Partial-Data' => 'unavailableNights',
+        'X-Inertia-Version' => $version,
+    ])->assertOk();
+
+    expect($partial->json('props.unavailableNights'))->toBe([]);
+
+    // A second overlapping booking fills the remaining slot.
+    $second = Booking::factory()->create([
+        'unit_id' => $unit->id,
+        'check_in' => $checkIn->toDateString(),
+        'check_out' => $checkOut->toDateString(),
+        'status' => BookingStatus::Confirmed,
+        'paid_at' => now(),
+    ]);
+    DB::table('booking_nights')->insert([
+        ['booking_id' => $second->id, 'unit_id' => $unit->id, 'night' => $checkIn->toDateString(), 'slot' => 2],
+        ['booking_id' => $second->id, 'unit_id' => $unit->id, 'night' => $checkIn->copy()->addDay()->toDateString(), 'slot' => 2],
+    ]);
+
+    $partial = $this->get(route('villas.show', ['locale' => 'id', 'unit' => $unit->slug]), [
+        'X-Inertia' => 'true',
+        'X-Inertia-Partial-Component' => 'Villas/Show',
+        'X-Inertia-Partial-Data' => 'unavailableNights',
+        'X-Inertia-Version' => $version,
+    ])->assertOk();
+
+    $nights = collect($partial->json('props.unavailableNights'))->pluck('night')->all();
+
+    expect($nights)->toBe([$checkIn->toDateString(), $checkIn->copy()->addDay()->toDateString()]);
+});

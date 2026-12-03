@@ -37,12 +37,13 @@ final class UnitStartingPrice
     private function lowest(Unit $unit): int
     {
         $today = today((string) config('booking.timezone'));
+
+        $quote = $this->priceCalculator->calculate($unit, $today, $today->copy()->addDays(366), 1, 1);
+
         $lowest = $unit->base_price;
 
-        for ($offset = 0; $offset < 366; $offset++) {
-            $night = $today->copy()->addDays($offset);
-            $quote = $this->priceCalculator->calculate($unit, $night, $night->copy()->addDay(), 1, 1);
-            $lowest = min($lowest, $quote->nightly[0]['rate']);
+        foreach ($quote->nightly as $night) {
+            $lowest = min($lowest, $night['rate']);
         }
 
         return $lowest;

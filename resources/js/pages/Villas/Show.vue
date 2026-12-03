@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref, watch } from 'vue';
+import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { usePage } from '@inertiajs/vue3';
 import { Deferred, useHttp } from '@inertiajs/vue3';
 import { parseDate } from '@internationalized/date';
 import AppHead from '@/components/public/AppHead.vue';
+import JsonLd from '@/components/public/JsonLd';
 import AppImage from '@/components/public/AppImage.vue';
 import SafeHtml from '@/components/public/SafeHtml.vue';
 import PriceSummary from '@/components/villa/PriceSummary.vue';
@@ -26,6 +27,7 @@ const AvailabilityCalendar = defineAsyncComponent(
 const props = defineProps<{
     villa: PublicVillaDetail;
     today: string;
+    checkout_href?: string;
     starting_price: number;
     starting_price_is_base: boolean;
     jsonld: string;
@@ -68,6 +70,7 @@ function formatRange(selection: StaySelection): string | null {
 }
 
 const activeImage = ref(0);
+const isInitialLoad = ref(true);
 const images = computed(() => [
     props.villa.cover,
     ...(props.gallery ?? []).map((item) => item.image),
@@ -86,6 +89,10 @@ const mapUrl = computed(() => {
     }
 
     return `https://www.google.com/maps?q=${encodeURIComponent(`${location.address}, ${location.city}`)}`;
+});
+
+onMounted(() => {
+    isInitialLoad.value = false;
 });
 
 const selection = ref<StaySelection>({ checkIn: null, checkOut: null });
@@ -163,8 +170,8 @@ const calendarReady = computed(() => props.unavailableNights !== undefined);
                         <AppImage
                             :image="images[activeImage] ?? villa.cover"
                             :alt="villa.name"
-                            sizes="(min-width: 768px) 70vw, 100vw"
-                            priority
+                            sizes="(min-width: 1280px) 1216px, 100vw"
+                            :priority="isInitialLoad && activeImage === 0"
                         />
                     </div>
                     <div
@@ -400,6 +407,7 @@ const calendarReady = computed(() => props.unavailableNights !== undefined);
                                 :selection="selection"
                                 :guests="guests"
                                 :locale="locale"
+                                :checkout-href="checkout_href"
                                 :format-dates="formatRange"
                             />
                             <p
@@ -446,11 +454,12 @@ const calendarReady = computed(() => props.unavailableNights !== undefined);
                     :selection="selection"
                     :guests="guests"
                     :locale="locale"
+                    :checkout-href="checkout_href"
                     :format-dates="formatRange"
                 />
             </div>
         </div>
 
-        <script type="application/ld+json" v-html="jsonld"></script>
+        <JsonLd :jsonld="jsonld" />
     </div>
 </template>

@@ -2988,9 +2988,9 @@
     "semantic_hash": ""
   },
   "app/Actions/PublicHomeData.php": {
-    "mtime": 1796265386.1202438,
-    "seen": 1796266343.9827325,
-    "ast_hash": "55a09808755c414295ba7c5ec623297a",
+    "mtime": 1796267863.6107552,
+    "seen": 1796302263.911929,
+    "ast_hash": "d7fe48ba76aa28e2f420ba4ee032ce66",
     "semantic_hash": ""
   },
   "app/Http/Controllers/HomeController.php": {
@@ -3270,15 +3270,15 @@
     "semantic_hash": ""
   },
   "app/Actions/UnitStartingPrice.php": {
-    "mtime": 1796260074.1614873,
-    "seen": 1796264161.1742883,
-    "ast_hash": "088a5845a2fbb4871865af2f2fe5c569",
+    "mtime": 1796301308.267573,
+    "seen": 1796302263.9119372,
+    "ast_hash": "26efe461d6996baa1773d875a2e96452",
     "semantic_hash": ""
   },
   "app/Http/Controllers/VillasController.php": {
-    "mtime": 1796265386.1206412,
-    "seen": 1796266343.9835212,
-    "ast_hash": "2aa263bb7d99ae1afafbcb8aeaf9d0d4",
+    "mtime": 1796300995.2707922,
+    "seen": 1796302263.9125652,
+    "ast_hash": "d96e4597cca8201c88a4f93fc0224b07",
     "semantic_hash": ""
   },
   "app/Http/Resources/Public/PublicUnitCardResource.php": {
@@ -3300,9 +3300,9 @@
     "semantic_hash": ""
   },
   "resources/js/components/villa/BookingMethodPicker.vue": {
-    "mtime": 1796263154.7775278,
-    "seen": 1796264161.1768405,
-    "ast_hash": "8b88946e43584672796d3706f7b60dda",
+    "mtime": 1796301938.2013958,
+    "seen": 1796302263.9142964,
+    "ast_hash": "651c4cb430b3f8131105bf1060c6e4dd",
     "semantic_hash": ""
   },
   "resources/js/components/villa/PriceSummary.vue": {
@@ -3336,9 +3336,9 @@
     "semantic_hash": ""
   },
   "resources/js/pages/Villas/Show.vue": {
-    "mtime": 1796263154.8449435,
-    "seen": 1796264161.177028,
-    "ast_hash": "520731001e9e26883caeac267dc7cfeb",
+    "mtime": 1796301436.112301,
+    "seen": 1796302263.9145997,
+    "ast_hash": "8e249156659af6392feefc8a29d588b3",
     "semantic_hash": ""
   },
   "resources/js/types/villas.ts": {
@@ -3354,15 +3354,21 @@
     "semantic_hash": ""
   },
   "tests/Feature/VillaPagesTest.php": {
-    "mtime": 1796263017.1286526,
-    "seen": 1796264161.1774054,
-    "ast_hash": "428497f740d038962996135b659f84e7",
+    "mtime": 1796301611.8938534,
+    "seen": 1796302263.9149544,
+    "ast_hash": "0603e1d4fd08fccac3744d9f64d1d0a5",
     "semantic_hash": ""
   },
   "tests/Feature/VillaStartingPriceTest.php": {
     "mtime": 1796263016.5879412,
     "seen": 1796264161.1774108,
     "ast_hash": "19eb62d54a442a5322b138e04d68ffc6",
+    "semantic_hash": ""
+  },
+  "resources/js/components/public/AppImage.test.ts": {
+    "mtime": 1796301998.0256016,
+    "seen": 1796302263.9133105,
+    "ast_hash": "573a9d97ebad0470e1c773c6b984bd10",
     "semantic_hash": ""
   }
 }
