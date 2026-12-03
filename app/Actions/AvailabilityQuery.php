@@ -98,7 +98,7 @@ final readonly class AvailabilityQuery
     }
 
     /**
-     * @return array{available: bool, unavailable_reason: string|null, nights: list<array{night: string, booked_slots: int, available_slots: int, blocked: bool}>}
+     * @return array{available: bool, unavailable_reason: string|null, nights: list<array{night: string, booked_slots: int, available_slots: int, blocked: bool}>, unavailable_nights: list<array{night: string, reason: string}>}
      */
     public function execute(CarbonInterface $checkIn, CarbonInterface $checkOut, int $quantity = 1): array
     {
@@ -116,7 +116,8 @@ final readonly class AvailabilityQuery
             return $this->result([], 'hybrid_unsupported');
         }
 
-        $unavailable = collect($this->unavailableNights($checkIn, $checkOut))->keyBy('night');
+        $unavailableNights = array_values($this->unavailableNights($checkIn, $checkOut));
+        $unavailable = collect($unavailableNights)->keyBy('night');
         $bookings = $this->activeBookingsOverlapping($checkIn, $checkOut);
         $nights = [];
         $hasBlocked = false;
@@ -145,12 +146,15 @@ final readonly class AvailabilityQuery
             default => null,
         };
 
-        return $this->result($nights, $reason);
+        $result = $this->result($nights, $reason);
+        $result['unavailable_nights'] = $unavailableNights;
+
+        return $result;
     }
 
     /**
      * @param  list<array{night: string, booked_slots: int, available_slots: int, blocked: bool}>  $nights
-     * @return array{available: bool, unavailable_reason: string|null, nights: list<array{night: string, booked_slots: int, available_slots: int, blocked: bool}>}
+     * @return array{available: bool, unavailable_reason: string|null, nights: list<array{night: string, booked_slots: int, available_slots: int, blocked: bool}>, unavailable_nights: list<array{night: string, reason: string}>}
      */
     private function result(array $nights, ?string $reason): array
     {
@@ -158,6 +162,7 @@ final readonly class AvailabilityQuery
             'available' => $reason === null,
             'unavailable_reason' => $reason,
             'nights' => $nights,
+            'unavailable_nights' => [],
         ];
     }
 

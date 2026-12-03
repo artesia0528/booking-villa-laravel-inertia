@@ -269,7 +269,9 @@ test('the public header keeps WhatsApp in the footer and not in the navbar', fun
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->where('settings.whatsapp_number', '6281234567890')
-            ->where('navigation.pages', [])
+            ->where('navigation.pages', [
+                ['key' => 'villas', 'href' => route('villas.index', ['locale' => 'id'])],
+            ])
             ->etc()
         );
 });
@@ -277,21 +279,19 @@ test('the public header keeps WhatsApp in the footer and not in the navbar', fun
 test('the public navigation only contains pages with registered routes', function () {
     $this->get(route('home', ['locale' => 'id']))
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->where('navigation.pages', []));
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('navigation.pages', [
+                ['key' => 'villas', 'href' => route('villas.index', ['locale' => 'id'])],
+            ])
+        );
 });
 
-test('the booking CTA uses the villa anchor only while the featured section is active', function () {
-    $featured = createFeaturedSection();
+test('the booking CTA points to the villas page now that the route exists', function () {
+    createFeaturedSection();
 
     $this->get(route('home', ['locale' => 'id']))
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->where('navigation.cta_href', '#villas'));
-
-    $featured->update(['is_active' => false]);
-
-    $this->get(route('home', ['locale' => 'id']))
-        ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->where('navigation.cta_href', null));
+        ->assertInertia(fn (Assert $page) => $page->where('navigation.cta_href', route('villas.index', ['locale' => 'id'])));
 });
 
 test('home gallery includes only active gallery items with images and respects its limit', function () {

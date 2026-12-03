@@ -41,7 +41,7 @@ final class PublicHomeData
 
         $source = $this->sourceSetting(PageSectionType::FeaturedVillas);
         $villas = $this->villas($source);
-        $navigation = $this->navigation($sections);
+        $navigation = $this->navigation();
 
         return [
             'sections' => $sections,
@@ -60,15 +60,16 @@ final class PublicHomeData
     }
 
     /**
-     * @param  array<int, array<string, mixed>>  $sections
      * @return array<string, mixed>
      */
-    private function navigation(array $sections): array
+    public function navigation(): array
     {
         $anchors = [
-            'villas' => collect($sections)->contains(
-                fn (array $section): bool => $section['type'] === PageSectionType::FeaturedVillas->value,
-            ),
+            'villas' => PageSection::query()
+                ->forPage('home')
+                ->active()
+                ->where('type', PageSectionType::FeaturedVillas)
+                ->exists(),
         ];
 
         $pages = collect([

@@ -9,6 +9,7 @@ use App\Models\Faq;
 use App\Models\GalleryItem;
 use App\Models\PageSection;
 use App\Models\Property;
+use App\Models\RateRule;
 use App\Models\Setting;
 use App\Models\Testimonial;
 use App\Models\Unit;
@@ -61,7 +62,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureDefaults();
         $this->configureAdminAuthorization();
 
-        foreach ([PageSection::class, Testimonial::class, Faq::class, GalleryItem::class, Unit::class, Property::class, Setting::class, Media::class] as $model) {
+        foreach ([PageSection::class, Testimonial::class, Faq::class, GalleryItem::class, Unit::class, Property::class, Setting::class, Media::class, RateRule::class] as $model) {
             $model::observe(ContentCacheObserver::class);
         }
     }

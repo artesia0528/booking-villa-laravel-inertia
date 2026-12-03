@@ -165,5 +165,68 @@
         "empty_villas": "Belum ada villa yang tersedia.",
         "empty_testimonials": "Belum ada cerita tamu.",
         "footer_note": "Ruang untuk berhenti sejenak, dekat dengan laut."
+    },
+    "villas": {
+        "description_label": "Deskripsi",
+        "title": "Villa kami",
+        "description": "Pilih tempat menginap yang sesuai untuk Anda.",
+        "empty": "Tidak ada tempat menginap yang cocok dengan filter ini.",
+        "reset_filters": "Hapus filter",
+        "filters": {
+            "type": "Tipe",
+            "guests": "Tamu",
+            "price_max": "Harga maksimal",
+            "apply": "Terapkan",
+            "all_types": "Semua tipe"
+        },
+        "per_night": "mulai dari {price} / malam",
+        "bedrooms": "kamar",
+        "bathrooms": "kamar mandi",
+        "guests": "tamu",
+        "view_detail": "Lihat detail",
+        "back": "Kembali ke villa",
+        "type_labels": {
+            "villa": "Villa",
+            "room": "Kamar",
+            "bungalow": "Bungalow"
+        },
+        "gallery": "Galeri",
+        "amenities": "Fasilitas",
+        "rooms": "Info kamar",
+        "location": "Lokasi",
+        "open_map": "Buka di peta",
+        "calendar": {
+            "heading": "Cek ketersediaan",
+            "hint": "Check-out boleh jatuh pada tanggal yang malamnya terisi, selama semua malam menginapnya kosong.",
+            "min_stay": "Menginap minimal {min} malam",
+            "max_stay": "Menginap maksimal {max} malam",
+            "loading": "Memuat kalender ketersediaan…",
+            "retry": "Coba lagi"
+        },
+        "guests_label": "Jumlah tamu",
+        "price": {
+            "heading": "Ringkasan harga",
+            "nights": "{n} malam",
+            "subtotal": "Tarif menginap",
+            "extra_guests": "Tamu tambahan",
+            "cleaning": "Biaya kebersihan",
+            "total": "Total",
+            "loading": "Menghitung harga…",
+            "select_dates": "Pilih tanggal menginap untuk melihat harga",
+            "select_guests": "Pilih jumlah tamu"
+        },
+        "book": {
+            "web": "Pesan Langsung",
+            "whatsapp": "Tanya via WhatsApp",
+            "external": "Lihat di {platform}",
+            "savings": "Hemat {savings}"
+        },
+        "errors": {
+            "past_date": "Tanggal check-in tidak boleh di masa lalu.",
+            "incomplete": "Pilih tanggal check-in dan check-out.",
+            "min_stay": "Menginap minimal {min} malam.",
+            "max_stay": "Menginap maksimal {max} malam.",
+            "unavailable_night": "Ada malam yang sudah terisi dalam rentang ini. Silakan pilih rentang lain."
+        }
     }
 }

@@ -2,13 +2,16 @@
 
 namespace App\Filament\Resources\Properties;
 
+use App\Enums\UserRole;
 use App\Filament\Resources\Properties\Pages\CreateProperty;
 use App\Filament\Resources\Properties\Pages\EditProperty;
 use App\Filament\Resources\Properties\Pages\ListProperties;
 use App\Filament\Resources\Properties\Schemas\PropertyForm;
 use App\Filament\Resources\Properties\Tables\PropertiesTable;
 use App\Models\Property;
+use App\Models\User;
 use BackedEnum;
+use Filament\Facades\Filament;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -17,6 +20,17 @@ use Filament\Tables\Table;
 class PropertyResource extends Resource
 {
     protected static ?string $model = Property::class;
+
+    public static function canCreate(): bool
+    {
+        $user = Filament::auth()->user();
+
+        if (! $user instanceof User || $user->role !== UserRole::Admin) {
+            return false;
+        }
+
+        return Property::query()->count() === 0;
+    }
 
     public static function getNavigationGroup(): string|\UnitEnum|null
     {

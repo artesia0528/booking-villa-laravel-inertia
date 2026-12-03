@@ -37,6 +37,7 @@
     "booking.attributes.addon": "addon",
     "booking.attributes.addon_quantity": "addon quantity",
     "admin.resources.properties": "Properties",
+    "admin.resources.properties_single_limit": "This site runs with a single property for now. Edit the existing property instead of creating a new one.",
     "admin.resources.units": "Units",
     "admin.resources.rate_rules": "Rate Rules",
     "admin.resources.bookings": "Bookings",

@@ -19,6 +19,9 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Translatable\Attributes\Translatable;
 use Spatie\Translatable\HasTranslations;
 
+/**
+ * @property UnitType $type
+ */
 #[Fillable([
     'property_id',
     'parent_id',

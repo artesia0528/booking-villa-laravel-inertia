@@ -3,6 +3,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\VillaBookingController;
+use App\Http\Controllers\VillasController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +21,9 @@ Route::get('/', function (Request $request) {
 
 Route::prefix('{locale}')->group(function () {
     Route::get('/', HomeController::class)->name('home');
+
+    Route::get('villas', [VillasController::class, 'index'])->name('villas.index');
+    Route::get('villas/{unit:slug}', [VillasController::class, 'show'])->name('villas.show');
 
     Route::middleware('throttle:villa-availability')->group(function () {
         Route::post('villas/{unit:slug}/quote', [VillaBookingController::class, 'quote'])->name('villas.quote');

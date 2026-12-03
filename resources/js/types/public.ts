@@ -25,6 +25,21 @@ export type PublicVilla = {
     cover: PublicImage;
 };
 
+export type PublicUnavailableNight = {
+    night: string;
+    reason: string | null;
+};
+
+export type PublicQuote = {
+    subtotal: number;
+    extraGuestTotal: number;
+    cleaningFee: number;
+    addonsTotal: number;
+    discount: number;
+    total: number;
+    nightly: { night: string; day_type: string; rate: number; total: number }[];
+};
+
 export type PublicTestimonial = {
     name: string;
     role: string;

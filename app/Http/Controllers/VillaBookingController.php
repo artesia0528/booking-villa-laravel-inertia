@@ -38,9 +38,7 @@ final class VillaBookingController extends Controller
     public function availability(string $locale, Unit $unit, StayQueryRequest $request): JsonResponse
     {
         [$checkIn, $checkOut] = $this->dates($request);
-        $query = new AvailabilityQuery($unit);
-        $result = $query->execute($checkIn, $checkOut, (int) ($request->input('quantity') ?? 1));
-        $result['unavailable_nights'] = $query->unavailableNights($checkIn, $checkOut);
+        $result = (new AvailabilityQuery($unit))->execute($checkIn, $checkOut, (int) ($request->input('quantity') ?? 1));
 
         return response()->json($result);
     }

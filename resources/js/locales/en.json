@@ -165,5 +165,68 @@
         "empty_villas": "No villas are available yet.",
         "empty_testimonials": "No guest stories yet.",
         "footer_note": "Room to pause, close to the sea."
+    },
+    "villas": {
+        "description_label": "Description",
+        "title": "Our villas",
+        "description": "Choose the place to stay that suits you.",
+        "empty": "No place to stay matches these filters.",
+        "reset_filters": "Clear filters",
+        "filters": {
+            "type": "Type",
+            "guests": "Guests",
+            "price_max": "Max price",
+            "apply": "Apply",
+            "all_types": "All types"
+        },
+        "per_night": "from {price} / night",
+        "bedrooms": "bedrooms",
+        "bathrooms": "bathrooms",
+        "guests": "guests",
+        "view_detail": "View details",
+        "back": "Back to villas",
+        "type_labels": {
+            "villa": "Villa",
+            "room": "Room",
+            "bungalow": "Bungalow"
+        },
+        "gallery": "Gallery",
+        "amenities": "Amenities",
+        "rooms": "Room info",
+        "location": "Location",
+        "open_map": "Open in maps",
+        "calendar": {
+            "heading": "Check availability",
+            "hint": "Check-out may land on a night that is itself taken, as long as every overnight night is free.",
+            "min_stay": "Minimum stay {min} nights",
+            "max_stay": "Maximum stay {max} nights",
+            "loading": "Loading the availability calendar…",
+            "retry": "Try again"
+        },
+        "guests_label": "Number of guests",
+        "price": {
+            "heading": "Price summary",
+            "nights": "{n} nights",
+            "subtotal": "Stay rate",
+            "extra_guests": "Extra guests",
+            "cleaning": "Cleaning fee",
+            "total": "Total",
+            "loading": "Calculating the price…",
+            "select_dates": "Pick your stay dates to see the price",
+            "select_guests": "Pick the number of guests"
+        },
+        "book": {
+            "web": "Book now",
+            "whatsapp": "Ask via WhatsApp",
+            "external": "View on {platform}",
+            "savings": "Save {savings}"
+        },
+        "errors": {
+            "past_date": "The check-in date cannot be in the past.",
+            "incomplete": "Pick your check-in and check-out dates.",
+            "min_stay": "Minimum stay is {min} nights.",
+            "max_stay": "Maximum stay is {max} nights.",
+            "unavailable_night": "A night in this range is already taken. Please pick another range."
+        }
     }
 }

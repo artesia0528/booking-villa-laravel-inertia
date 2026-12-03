@@ -29,9 +29,7 @@ const subtitle = computed(
             class="absolute inset-0 -z-10 bg-linear-to-t from-ink/85 via-ink/30 to-ink/10"
         />
         <!-- Scrim for the fixed transparent header zone (WCAG 4.5:1). -->
-        <div
-            class="absolute inset-x-0 top-0 -z-10 h-40 bg-transparent"
-        />
+        <div class="absolute inset-x-0 top-0 -z-10 h-40 bg-transparent" />
 
         <div class="content-wrap pt-36 pb-16 sm:pb-24">
             <!-- <p

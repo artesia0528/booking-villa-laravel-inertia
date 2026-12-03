@@ -37,6 +37,7 @@
     "booking.attributes.addon": "layanan tambahan",
     "booking.attributes.addon_quantity": "jumlah layanan tambahan",
     "admin.resources.properties": "Properti",
+    "admin.resources.properties_single_limit": "Saat ini situs memakai satu properti. Ubah properti yang sudah ada, jangan membuat yang baru.",
     "admin.resources.units": "Unit",
     "admin.resources.rate_rules": "Aturan Harga",
     "admin.resources.bookings": "Pemesanan",
