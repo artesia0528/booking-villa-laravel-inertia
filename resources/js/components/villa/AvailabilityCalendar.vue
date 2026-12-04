@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { useI18n } from 'vue-i18n';
+import { computed } from "vue";
+import { useI18n } from "vue-i18n";
+import { ChevronLeft, ChevronRight } from "@lucide/vue";
 import {
     RangeCalendarCell,
     RangeCalendarCellTrigger,
@@ -15,9 +16,9 @@ import {
     RangeCalendarPrev,
     RangeCalendarRoot,
     type DateRange,
-} from 'reka-ui';
-import { parseDate, type DateValue } from '@internationalized/date';
-import type { UnavailableNight } from '@/lib/booking';
+} from "reka-ui";
+import { parseDate, type DateValue } from "@internationalized/date";
+import type { UnavailableNight } from "@/lib/booking";
 
 const props = defineProps<{
     today: string;
@@ -42,7 +43,7 @@ const unavailableSet = computed(
 const model = computed<DateRange | null>({
     get: () => null,
     set: (value) => {
-        emit('change', {
+        emit("change", {
             start: value?.start?.toString() ?? null,
             end: value?.end?.toString() ?? null,
         });
@@ -70,14 +71,14 @@ function isUnavailable(day: DateValue): boolean {
         :is-date-unavailable="isUnavailable"
         :calendar-label="t('villas.calendar.heading')"
         :initial-focus="true"
-        class="mx-auto w-fit"
+        class="mx-auto w-full max-w-80"
     >
         <RangeCalendarHeader class="flex items-center justify-between">
             <RangeCalendarPrev
-                class="inline-flex size-11 items-center justify-center rounded-input text-lg text-ink transition-colors hover:bg-dune/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lagoon"
-                aria-label="previous month"
+                class="inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-dune/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lagoon"
+                :aria-label="t('villas.calendar.previous_month')"
             >
-                ‹
+                <ChevronLeft class="size-5" aria-hidden="true" />
             </RangeCalendarPrev>
             <RangeCalendarHeading
                 v-slot="{ headingValue }"
@@ -86,20 +87,20 @@ function isUnavailable(day: DateValue): boolean {
                 {{ headingValue }}
             </RangeCalendarHeading>
             <RangeCalendarNext
-                class="inline-flex size-11 items-center justify-center rounded-input text-lg text-ink transition-colors hover:bg-dune/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lagoon"
-                aria-label="next month"
+                class="inline-flex size-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-dune/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lagoon"
+                :aria-label="t('villas.calendar.next_month')"
             >
-                ›
+                <ChevronRight class="size-5" aria-hidden="true" />
             </RangeCalendarNext>
         </RangeCalendarHeader>
 
-        <RangeCalendarGrid class="mt-4 border-collapse">
+        <RangeCalendarGrid class="mt-4 w-full table-fixed border-collapse">
             <RangeCalendarGridHead>
                 <RangeCalendarGridRow>
                     <RangeCalendarHeadCell
                         v-for="day in weekDays"
                         :key="day"
-                        class="w-10 text-center text-xs font-semibold tracking-wide text-ink-soft uppercase"
+                        class="w-[14.285%] p-0 pb-2 text-center text-xs font-semibold tracking-wide text-ink-soft uppercase"
                     >
                         {{ day }}
                     </RangeCalendarHeadCell>
@@ -110,13 +111,12 @@ function isUnavailable(day: DateValue): boolean {
                     <RangeCalendarGridRow
                         v-for="(week, index) in month.rows"
                         :key="`${month.value}-${index}`"
-                        class="flex"
                     >
                         <RangeCalendarCell
                             v-for="day in week"
                             :key="day.toString()"
                             :date="day"
-                            class="relative w-10 p-0 text-center"
+                            class="relative w-[14.285%] p-0 text-center"
                         >
                             <RangeCalendarCellTrigger
                                 :day="day"

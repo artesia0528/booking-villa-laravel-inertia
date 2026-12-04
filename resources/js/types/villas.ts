@@ -1,9 +1,9 @@
-import type { PublicImage } from '@/types/public';
+import type { PublicImage } from "@/types/public";
 
 export type PublicVillaCard = {
     slug: string;
     name: string;
-    type: 'villa' | 'room' | 'bungalow';
+    type: "villa" | "room" | "bungalow";
     summary: string;
     bedrooms: number;
     bathrooms: number;
@@ -16,7 +16,7 @@ export type PublicVillaCard = {
 export type PublicVillaDetail = {
     slug: string;
     name: string;
-    type: 'villa' | 'room' | 'bungalow';
+    type: "villa" | "room" | "bungalow";
     summary: string;
     description_html: string;
     base_price: number;
@@ -43,7 +43,7 @@ export type PublicVillaDetail = {
 };
 
 export type PublicGalleryImage = { image: PublicImage };
-export type PublicAmenity = { icon: string; name: string };
+export type PublicAmenity = { icon: string | null; name: string };
 export type PublicRoom = { name: string; bed_type: string | null };
 
 export type PublicFilters = {

@@ -1380,15 +1380,15 @@
     "semantic_hash": ""
   },
   "resources/js/locales/en.json": {
-    "mtime": 1796261138.6277044,
-    "seen": 1796264161.1770043,
-    "ast_hash": "2cfb3626d676f54c4b5d1a965c79bc5e",
+    "mtime": 1796386945.837527,
+    "seen": 1796387522.2019336,
+    "ast_hash": "727d23ef6827d83954b47dc65b429232",
     "semantic_hash": ""
   },
   "resources/js/locales/id.json": {
-    "mtime": 1796261138.6267042,
-    "seen": 1796264161.177011,
-    "ast_hash": "36508a3a90acd4e91b0de1eec9f86777",
+    "mtime": 1796386945.8344235,
+    "seen": 1796387522.2019365,
+    "ast_hash": "e8fbc3c935fa868cbc4bf5d730917d66",
     "semantic_hash": ""
   },
   "resources/js/pages/Dashboard.vue": {
@@ -3294,15 +3294,15 @@
     "semantic_hash": ""
   },
   "resources/js/components/villa/AvailabilityCalendar.vue": {
-    "mtime": 1796263154.7989423,
-    "seen": 1796264161.1768336,
-    "ast_hash": "555e5e33624662c3ad352a578b6299ac",
+    "mtime": 1796386819.242654,
+    "seen": 1796387522.2018535,
+    "ast_hash": "1860bbe98d0d9c6df48825615b0c7042",
     "semantic_hash": ""
   },
   "resources/js/components/villa/BookingMethodPicker.vue": {
-    "mtime": 1796301938.2013958,
-    "seen": 1796302263.9142964,
-    "ast_hash": "651c4cb430b3f8131105bf1060c6e4dd",
+    "mtime": 1796388533.0340343,
+    "seen": 1796389030.8013768,
+    "ast_hash": "324f9258f89b52b758ab11643d88c7be",
     "semantic_hash": ""
   },
   "resources/js/components/villa/PriceSummary.vue": {
@@ -3336,15 +3336,15 @@
     "semantic_hash": ""
   },
   "resources/js/pages/Villas/Show.vue": {
-    "mtime": 1796301436.112301,
-    "seen": 1796302263.9145997,
-    "ast_hash": "8e249156659af6392feefc8a29d588b3",
+    "mtime": 1796388847.1938035,
+    "seen": 1796389030.8015764,
+    "ast_hash": "b213b8a4a8036342247415b92866ecba",
     "semantic_hash": ""
   },
   "resources/js/types/villas.ts": {
-    "mtime": 1796260818.5273225,
-    "seen": 1796264161.1771224,
-    "ast_hash": "5dab770c283403689e096b1f2071d5bd",
+    "mtime": 1796388847.2515898,
+    "seen": 1796389030.8016803,
+    "ast_hash": "77535e00721301adf41f6dd998ff3f3a",
     "semantic_hash": ""
   },
   "tests/Feature/AdminPropertyLimitTest.php": {
@@ -3369,6 +3369,18 @@
     "mtime": 1796301998.0256016,
     "seen": 1796302263.9133105,
     "ast_hash": "573a9d97ebad0470e1c773c6b984bd10",
+    "semantic_hash": ""
+  },
+  "resources/js/components/public/JsonLd.test.ts": {
+    "mtime": 1796302980.2739408,
+    "seen": 1796387522.2014053,
+    "ast_hash": "0a6f06102b558bc93a676cc4b86e4bbe",
+    "semantic_hash": ""
+  },
+  "resources/js/components/public/JsonLd.ts": {
+    "mtime": 1796303001.3330758,
+    "seen": 1796387522.2014115,
+    "ast_hash": "92b442f9e33a24daf340423aaee16cdd",
     "semantic_hash": ""
   }
 }

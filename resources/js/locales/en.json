@@ -180,6 +180,7 @@
             "all_types": "All types"
         },
         "per_night": "from {price} / night",
+        "overview": "Villa overview",
         "bedrooms": "bedrooms",
         "bathrooms": "bathrooms",
         "guests": "guests",
@@ -193,10 +194,14 @@
         "gallery": "Gallery",
         "amenities": "Amenities",
         "rooms": "Room info",
+        "room_bed_label": "{type} bed",
         "location": "Location",
         "open_map": "Open in maps",
+        "map_embed_title": "Map showing {name}",
         "calendar": {
             "heading": "Check availability",
+            "previous_month": "Previous month",
+            "next_month": "Next month",
             "hint": "Check-out may land on a night that is itself taken, as long as every overnight night is free.",
             "min_stay": "Minimum stay {min} nights",
             "max_stay": "Maximum stay {max} nights",
@@ -216,6 +221,8 @@
             "select_guests": "Pick the number of guests"
         },
         "book": {
+            "heading": "Complete your booking",
+            "choose_dates": "Choose stay dates",
             "web": "Book now",
             "whatsapp": "Ask via WhatsApp",
             "external": "View on {platform}",

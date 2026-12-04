@@ -180,6 +180,7 @@
             "all_types": "Semua tipe"
         },
         "per_night": "mulai dari {price} / malam",
+        "overview": "Ringkasan fasilitas villa",
         "bedrooms": "kamar",
         "bathrooms": "kamar mandi",
         "guests": "tamu",
@@ -193,10 +194,14 @@
         "gallery": "Galeri",
         "amenities": "Fasilitas",
         "rooms": "Info kamar",
+        "room_bed_label": "Tempat tidur {type}",
         "location": "Lokasi",
         "open_map": "Buka di peta",
+        "map_embed_title": "Peta lokasi {name}",
         "calendar": {
             "heading": "Cek ketersediaan",
+            "previous_month": "Bulan sebelumnya",
+            "next_month": "Bulan berikutnya",
             "hint": "Check-out boleh jatuh pada tanggal yang malamnya terisi, selama semua malam menginapnya kosong.",
             "min_stay": "Menginap minimal {min} malam",
             "max_stay": "Menginap maksimal {max} malam",
@@ -216,6 +221,8 @@
             "select_guests": "Pilih jumlah tamu"
         },
         "book": {
+            "heading": "Lanjutkan pemesanan",
+            "choose_dates": "Pilih tanggal menginap",
             "web": "Pesan Langsung",
             "whatsapp": "Tanya via WhatsApp",
             "external": "Lihat di {platform}",
